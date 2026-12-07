@@ -1,0 +1,15 @@
+{
+  "rows": {
+    "input_rows": 541909,
+    "accepted": 392692,
+    "duplicate": 5192,
+    "missing_customer": 135080,
+    "non_sale": 8945,
+    "invalid": 0
+  },
+  "snapshot_date": "2011-12-10",
+  "countries": 37,
+  "customers": 4338,
+  "revenue": "8887208.894",
+  "spark_parity": true
+}
