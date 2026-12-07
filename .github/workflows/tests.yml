@@ -3,14 +3,21 @@ name: Python tests
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   tests:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
@@ -24,6 +31,7 @@ jobs:
 
   spark-parity:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       SPARK_LOCAL_IP: 127.0.0.1
     steps:
