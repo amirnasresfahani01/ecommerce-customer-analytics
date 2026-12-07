@@ -180,6 +180,47 @@ ecommerce-customer-analytics/
 
 ![HDFS Upload](images/hdfs_upload_verification.png)
 
+## Run the retail pipeline
+
+From the repository root with Python 3.11 or later:
+
+```bash
+python -B -m retail_pipeline --output-dir outputs/retail
+python -B -m unittest discover -s tests -v
+```
+
+The pipeline reads the checked-in raw CSV by default. It excludes rows with
+missing customer IDs, cancellations, nonpositive sales, and invalid fields.
+It removes exact duplicate accepted records across the original retail
+columns. The summary records the count for each reason. Revenue is represented
+as integer thousandths of the source currency throughout aggregation.
+
+The new output directory contains accepted sales facts, country revenue,
+customer RFM metrics and scores, segment counts, and a summary JSON. Keep
+customer-level files local. Choose a new output directory for each run.
+
+Recency uses the day after the last accepted sale as a fixed snapshot for the
+input. Frequency counts distinct invoices, and monetary value sums accepted
+revenue. Tie-aware percentile scores feed the documented segment labels.
+The original notebooks use a separate scoring implementation.
+
+A full run on the checked-in input accepted 392,692 of 541,909 rows and
+reported 37 countries and 4,338 customers. The summary records the filtering
+breakdown. These figures describe this pipeline's explicit rules.
+
+To check Spark parity, use Java 17 and install the repository's Spark version
+in your Python environment:
+
+```bash
+python -m pip install pyspark==3.5.1
+python -B -m retail_pipeline --output-dir outputs/retail-spark --verify-spark
+```
+
+Spark and Python compare country totals and each customer's last purchase
+date, distinct invoice count, and monetary total over identical accepted
+facts. This validates aggregation parity. Cleaning and segment scoring are
+performed by the Python pipeline.
+
 ## Hadoop MapReduce Revenue Aggregation
 
 ![Hadoop MapReduce](images/hadoop_mapreduce_country_revenue.png)

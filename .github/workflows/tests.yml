@@ -21,3 +21,21 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -B -m unittest discover -s tests -v
+
+  spark-parity:
+    runs-on: ubuntu-latest
+    env:
+      SPARK_LOCAL_IP: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: python -m pip install pyspark==3.5.1
+      - run: python -B -m retail_pipeline --output-dir outputs/ci-retail --verify-spark
