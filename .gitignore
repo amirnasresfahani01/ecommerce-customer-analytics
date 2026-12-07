@@ -4,3 +4,27 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 /outputs/
+
+# Local environments, credentials, caches and generated outputs
+*.py[codz]
+.venv/
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+.streamlit/secrets.toml
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+/private/
+*.log
