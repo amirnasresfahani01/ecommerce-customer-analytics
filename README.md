@@ -1,5 +1,7 @@
 # E-Commerce Customer Analytics Pipeline
 
+[![Automated checks](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/workflows/tests.yml)
+
 ### Hadoop • Apache Spark • MongoDB • RFM Customer Segmentation
 
 ---
