@@ -507,3 +507,20 @@ By integrating Hadoop, Apache Spark, MongoDB, Docker, and advanced customer anal
 Amir Nasr Esfahani
 
 June 2026
+
+## Run the country-revenue job locally
+
+From the repository root in a POSIX-compatible shell:
+
+```bash
+python hadoop/country-revenue/mapper.py < data/processed/cleaned_online_retail.csv   | LC_ALL=C sort   | python hadoop/country-revenue/reducer.py
+```
+
+The mapper accepts the repository's cleaned CSV column order with or without a
+header, so headerless Hadoop Streaming partitions retain their first row. It
+counts malformed records on stderr. The reducer expects country-sorted mapper
+output and aggregates decimal amounts. In Hadoop, prepare line-oriented input
+without line breaks inside CSV fields before distributing input splits.
+
+Run the local synthetic regression checks with
+`python -B -m unittest discover -s tests -v`.
