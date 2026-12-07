@@ -54,7 +54,8 @@ A transactional dataset containing purchases made by a UK-based online retail co
 
 ### After Cleaning
 
-* Records: 397,884
+* Historical notebook output: 397,884 records
+* Current reproducible Python pipeline: 392,692 accepted records (different explicit filtering rules)
 
 ### Data Cleaning Steps
 
@@ -278,7 +279,7 @@ The raw dataset contained multiple inconsistencies and quality issues.
 
 ### Result
 
-A clean and reliable dataset containing 397,884 valid transactions was produced for further analysis.
+The historical notebook output contains 397,884 transactions. The current reproducible pipeline accepts 392,692 rows under its documented validation and deduplication rules; these outputs are not interchangeable.
 
 ---
 
@@ -515,7 +516,7 @@ Average customer value by segment supports marketing and retention strategies.
 
 # Project Achievements
 
-✔ Cleaned and processed over 500,000 retail transactions
+✔ Evaluated 541,909 source transactions; the current pipeline accepted 392,692
 
 ✔ Performed exploratory data analysis and customer segmentation
 
