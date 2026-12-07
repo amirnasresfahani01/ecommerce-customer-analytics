@@ -5,4 +5,4 @@ jupyter==1.1.1
 notebook==7.4.3
 seaborn==0.13.2
 scikit-learn==1.7.0
-pyspark==3.5.1
+pyspark==4.3.0
