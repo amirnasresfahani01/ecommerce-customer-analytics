@@ -46,6 +46,8 @@ The project integrates:
 
 **Dataset:** Online Retail Dataset
 
+[Dataset provenance and attribution](docs/data-provenance.md) — source data rights are separate from software licensing.
+
 **Description:**
 
 A transactional dataset containing purchases made by a UK-based online retail company between December 2010 and December 2011.
