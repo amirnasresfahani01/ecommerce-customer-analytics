@@ -242,7 +242,15 @@ performed by the Python pipeline.
 
 ---
 
-# Dashboard Visualizations
+# Verified pipeline dashboard
+
+![Verified retail pipeline dashboard](images/verified-retail-dashboard.svg)
+
+[Read the verified aggregate report](docs/verified-retail-dashboard.md) for CI evidence, filtering counts and limitations.
+
+# Historical notebook dashboard visualizations
+
+The following figures use the historical notebook workflow, not the current verified pipeline snapshot.
 
 ## Top 10 Countries by Revenue
 
