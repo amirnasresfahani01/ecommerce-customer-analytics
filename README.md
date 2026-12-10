@@ -429,14 +429,20 @@ France            209024.05
 
 MongoDB was deployed using Docker and used to store analytical results.
 
-## Container Deployment
+## Container Deployment (historical local demonstration)
+
+The original demonstration used MongoDB 4.4. This image tag is retained here for historical context, not recommended for a new production deployment. For new environments, choose a supported MongoDB version after checking compatibility.
+
+For a disposable local-only demonstration with non-sensitive sample data, bind the published port to the loopback interface:
 
 ```bash
 docker run -d \
 --name mongo-ecommerce \
--p 27017:27017 \
+-p 127.0.0.1:27017:27017 \
 mongo:4.4
 ```
+
+This example does not configure database authentication or TLS. Do not expose it to other hosts or use it for production or sensitive data. Use a current Docker installation and verify the host's network configuration; loopback binding is not a substitute for access controls. The verified Python retail pipeline above does not require MongoDB.
 
 ## Example Document
 
