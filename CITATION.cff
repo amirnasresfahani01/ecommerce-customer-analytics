@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this software by repository URL and the exact commit used. Cite the Online Retail dataset separately according to the data provenance documentation."
+title: "E-Commerce Customer Analytics Pipeline"
+authors:
+  - family-names: "Nasr Esfahani"
+    given-names: "Amir"
+type: software
+repository-code: "https://github.com/amirnasresfahani01/ecommerce-customer-analytics"
+url: "https://github.com/amirnasresfahani01/ecommerce-customer-analytics"
+license: MIT
