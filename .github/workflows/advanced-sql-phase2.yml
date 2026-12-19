@@ -16,6 +16,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Verify date boundary in independent reference
+        run: |
+          python --version
+          python - <<'PY'
+          from datetime import datetime
+          from retail_pipeline import parse_fact
+          value = "2024-01-01T24:00:00"
+          try:
+              datetime.fromisoformat(value)
+          except ValueError:
+              print("Python rejects hour 24 as expected")
+          else:
+              raise AssertionError("Unexpected Python datetime semantics")
+          assert parse_fact(("A1","X","Sample","2",value,"0.101","10","France")) == ("invalid", None)
+          PY
       - name: Prepare synthetic CSV
         run: |
           export SQL_INPUT_DIR="$RUNNER_TEMP/retail-sql-p2"
