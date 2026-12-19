@@ -1,5 +1,5 @@
 # Advanced SQL Analytics | PostgreSQL
-Phase 1: relational foundation (implementation; runtime acceptance pending until tests pass).
+Phase 1: relational foundation. Synthetic fixture CI passed on the implementation commit; see [acceptance evidence](ROADMAP.md#phase-1-evidence). Full-data SQL parity and learner assessment remain pending.
 This additive module preserves the Python/Spark/Hadoop/MongoDB project. See [audit and roadmap](ROADMAP.md), [data provenance](../docs/data-provenance.md), and [training](LEARNING.md).
 
 ## Data contract
