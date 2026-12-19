@@ -43,3 +43,6 @@ erDiagram
     }
 ```
 Invoice date and customer/country are recorded at line grain until functional dependencies are profiled. A line ID is a load-local ordinal, not a durable source transaction ID.
+
+## Phase 2
+[Raw staging, data quality and independent Python parity](phase2/README.md) — synthetic CI passed; see [evidence](ROADMAP.md#phase-2-evidence--adv-sql-phase-02).
