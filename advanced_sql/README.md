@@ -46,3 +46,6 @@ Invoice date and customer/country are recorded at line grain until functional de
 
 ## Phase 2
 [Raw staging, data quality and independent Python parity](phase2/README.md) — synthetic CI passed; see [evidence](ROADMAP.md#phase-2-evidence--adv-sql-phase-02).
+
+## Phase 3
+[Advanced SQL and BI views](phase3/README.md) — synthetic CI passed; see [evidence](ROADMAP.md#phase-3-evidence--adv-sql-phase-03).
