@@ -1,0 +1,46 @@
+name: Advanced SQL BI views fixture
+on:
+  push:
+    branches: [feature/advanced-sql-analytics]
+    paths: ['advanced_sql/**', '.github/workflows/advanced-sql-phase3.yml']
+  pull_request:
+    paths: ['advanced_sql/**', '.github/workflows/advanced-sql-phase3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Prepare synthetic CSV
+        run: |
+          export SQL_INPUT_DIR="$RUNNER_TEMP/retail-sql-p3"
+          echo "SQL_INPUT_DIR=$SQL_INPUT_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$SQL_INPUT_DIR"
+          python advanced_sql/phase3/fixture.py "$SQL_INPUT_DIR/raw.csv"
+          python advanced_sql/phase2/stage.py "$SQL_INPUT_DIR/raw.csv" "$SQL_INPUT_DIR/staged.csv"
+      - name: Build and verify analytics
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose -p retail-sql-p3 -f advanced_sql/compose.yml up -d --wait
+          db() { docker compose -p retail-sql-p3 -f advanced_sql/compose.yml exec -T db psql -X -v ON_ERROR_STOP=1 -U retail -d retail "$@"; }
+          python --version
+          db -c 'SELECT version();'
+          db -f /project/phase2/004_raw_clean.sql
+          db -f /project/phase3/005_analytics.sql
+          db -f /project/phase3/check.sql
+          for view in country_rank product_rank invoice_profile customer_invoice customer_summary monthly_trends; do
+            db -c "COPY (SELECT * FROM analytics.$view) TO STDOUT CSV HEADER" > "$SQL_INPUT_DIR/$view.csv"
+          done
+          python -m advanced_sql.phase3.verify "$SQL_INPUT_DIR/raw.csv" "$SQL_INPUT_DIR"
+      - name: Stop disposable database
+        if: always()
+        run: docker compose -p retail-sql-p3 -f advanced_sql/compose.yml down -v
