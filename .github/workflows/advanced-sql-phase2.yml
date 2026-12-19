@@ -12,14 +12,14 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      SQL_INPUT_DIR: ${{ runner.temp }}/retail-sql-p2
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - name: Prepare synthetic CSV
         run: |
+          export SQL_INPUT_DIR="$RUNNER_TEMP/retail-sql-p2"
+          echo "SQL_INPUT_DIR=$SQL_INPUT_DIR" >> "$GITHUB_ENV"
           mkdir -p "$SQL_INPUT_DIR"
           python advanced_sql/phase2/fixture.py "$SQL_INPUT_DIR/raw.csv"
           python advanced_sql/phase2/stage.py "$SQL_INPUT_DIR/raw.csv" "$SQL_INPUT_DIR/staged.csv"
