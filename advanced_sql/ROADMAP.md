@@ -1,0 +1,15 @@
+# Audit and acceptance roadmap
+Baseline: main commit 9db9e4838925f2974fea391ec3bcd4afb86a6cfa (2026-12-10). Git history and all existing files retained. Reviewed tree, recent history, README, provenance, Python pipeline, tests, CI and historical summary. Existing reproducible Python pipeline filters exact raw duplicates, missing customers, invalid rows and non-sales; integer mills and tie-aware RFM. Spark parity compares country and customer aggregates, not independent cleaning. Historical notebooks use different rules. Existing summary (not rerun here): 541909 inputs; 392692 accepted; 5192 duplicates; 135080 missing customer; 8945 non-sale; 0 invalid; 4338 customers; 37 countries; 8887208.894 accepted revenue; snapshot 2011-12-10. No PostgreSQL files found at baseline. Raw CSV origin and redistribution rights remain unverified beyond documented canonical attribution. Do not republish customer-level outputs. Fixture is synthetic.
+
+| Phase | Deliverable | Acceptance gate |
+|---|---|---|
+| 1 | PostgreSQL, relational line-grain model, constraints, Docker, fixture, ERD | Clean boot, exact fixture totals, FK/positive checks, duplicate projected lines preserved, repeat load fails atomically; CI evidence |
+| 2 | Raw staging, cleaning, DQ and row lineage | Explicit reason precedence; raw rows reconcile accepted/rejected/duplicate; malformed, cancelled, zero price, precision and missing customer tests; product-level fields retained; compare Python rules after data permission |
+| 3 | JOIN, CTE, subquery, windows; BI views | Grain documented, avoid fan-out, golden fixture results, deterministic tie rules |
+| 4 | RFM & segmentation | Snapshot day after last accepted date; distinct invoices per customer; exact mills; midrank ties and labels match Python by customer |
+| 5 | Cohort retention | First observed accepted purchase month; distinct active customers / initial cohort; month 0 = 100%; censored periods NULL; known churn not inferred |
+| 6 | Revenue trends, CLV and KPIs | Gross accepted-sales value labelled; order grain agreed after profiling; monthly gaps filled; AOV denominator explicit; historical observed value distinguished from modelled forward CLV, horizon and assumptions documented |
+| 7 | Performance | EXPLAIN (ANALYZE, BUFFERS) before/after candidate indexes; same data/query/results, version, hardware, row counts, warm-up, repeated timings and median; report regressions, no fabricated speedup |
+| 8 | Cross-engine verification, reproducibility and portfolio | Full-data SQL/Python comparisons when data permitted, CI evidence, versioned metric definitions, ERD, README, clean rerun, aggregate-only published evidence; independent learner assessment before CV claim |
+
+Gate states: implementation is not proof of runtime success. Phase 1 authored; CI/runtime evidence pending at commit creation. Phases 2–8 planned. No new verified user skill or measured benchmark claimed. Each phase must include code, rationale, independent exercise and answered interview question. No merge to main without explicit approval.
