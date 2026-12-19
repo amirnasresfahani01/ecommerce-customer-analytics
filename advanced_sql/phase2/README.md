@@ -29,3 +29,6 @@ Interview: How do you handle dirty CSV data? Answer: stage immutable raw records
 Interview: Why use ROW_NUMBER rather than DISTINCT on the cleaned projection? Answer: ROW_NUMBER keeps a deterministic first raw occurrence and a reason for every duplicate; different raw records may share cleaned values.
 Learner status: not assessed.
 Acceptance: CI must pass fixture row-level decisions, exact projected facts, reason counts, exact financial total, product preservation, and repeat-load rejection. Full-data SQL parity and benchmark pending. See phase 1 roadmap.
+
+## Verified fixture
+[Successful CI and recorded evidence](../ROADMAP.md#phase-2-evidence--adv-sql-phase-02). Verified fixture only; no full-data or learner skill claim.
