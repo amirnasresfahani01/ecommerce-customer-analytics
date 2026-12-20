@@ -1,7 +1,7 @@
 name: Advanced SQL value analytics fixture
 on:
   push:
-    branches: [feature/advanced-sql-analytics]
+    branches: [main, feature/advanced-sql-analytics]
     paths: ['advanced_sql/**', '.github/workflows/advanced-sql-phase6.yml']
   pull_request:
     paths: ['advanced_sql/**', '.github/workflows/advanced-sql-phase6.yml']

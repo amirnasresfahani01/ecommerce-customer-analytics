@@ -1,7 +1,7 @@
 name: Advanced SQL performance benchmark
 on:
   push:
-    branches: [feature/advanced-sql-analytics]
+    branches: [main, feature/advanced-sql-analytics]
     paths: ['advanced_sql/phase7/**', '.github/workflows/advanced-sql-phase7.yml', 'advanced_sql/compose.yml']
   pull_request:
     paths: ['advanced_sql/phase7/**', '.github/workflows/advanced-sql-phase7.yml', 'advanced_sql/compose.yml']
