@@ -1,0 +1,5 @@
+EVALUATE
+ROW("Accepted Sales", [Accepted Sales], "Sale Lines", [Sale Lines],
+    "Purchase Keys", [Purchase Keys], "Active Customers", [Active Customers],
+    "Units Sold", [Units Sold], "AOV Proxy", [AOV Proxy],
+    "Repeat Customers", [Repeat Customers], "Repeat Customer Rate", [Repeat Customer Rate])

@@ -1,0 +1,13 @@
+// Add each measure separately to FactSales (cohort measures to CohortRetention).
+Accepted Sales = DIVIDE(SUM(FactSales[revenue_mills]), 1000)
+Sale Lines = COUNTROWS(FactSales)
+Purchase Keys = DISTINCTCOUNT(FactSales[purchase_key])
+Active Customers = DISTINCTCOUNT(FactSales[customer_key])
+Units Sold = SUM(FactSales[quantity_units])
+AOV Proxy = DIVIDE([Accepted Sales], [Purchase Keys])
+Repeat Customers = COUNTROWS(FILTER(VALUES(FactSales[customer_key]), CALCULATE([Purchase Keys]) > 1))
+Repeat Customer Rate = DIVIDE([Repeat Customers], [Active Customers])
+Revenue Per Unit = DIVIDE([Accepted Sales], [Units Sold])
+Previous Month Sales = CALCULATE([Accepted Sales], DATEADD(DimDate[Date], -1, MONTH))
+MoM Change = DIVIDE([Accepted Sales] - [Previous Month Sales], [Previous Month Sales])
+Cohort Retention = IF(HASONEVALUE(CohortRetention[cohort_month]) && HASONEVALUE(CohortRetention[month_age]) && SELECTEDVALUE(CohortRetention[coverage_status]) <> "censored", DIVIDE(SUM(CohortRetention[active_customers]),SUM(CohortRetention[cohort_customers])))

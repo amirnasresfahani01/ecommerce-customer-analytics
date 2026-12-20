@@ -146,3 +146,7 @@ The canonical UCI dataset is attributed in [data provenance](docs/data-provenanc
 **Author:** Amir Nasr Esfahani · Original project June 2026; SQL development December 2026.
 
 [Software licence](LICENSE) · [Citation](CITATION.cff) · [Previous README (historical context)](README.legacy.md)
+
+## Power BI integration — development
+
+[SQL-backed semantic model and local setup](power_bi/README.md) · [Report specification](power_bi/docs/report-spec.md). Source code only; SQL release remains the reference. Desktop execution, DAX/M acceptance and actual report screenshots are pending. No new customer-level data is published.

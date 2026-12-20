@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Power BI development gate 01
+
+- Add a local SQL-backed export, reconciliation checks, Power Query sources, DAX measures, theme and report specification.
+- Preserve SQL release and historical evidence. Desktop execution and report screenshots remain pending.
+
+
 ## Unreleased — SQL portfolio RC2 (2026-12-20)
 
 - Preserve original project assets and incorporate the maintainer's AGENTS.md workflow without modifying main.
