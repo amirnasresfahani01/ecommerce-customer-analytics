@@ -25,4 +25,4 @@ One clean database executes phases 2–6 together, then compares ordered source 
 ## Independent assessment (60 min)
 Without copying project SQL, explain and implement one customer-month query, derive one retention cell, reconcile aggregate sales, explain a plan and index tradeoff, and reproduce one fixture. Submit code, output, explanation and limitations. Learner not assessed. Interview: Why compare row-level before aggregates? Aggregate equality can hide offsetting data errors. Why preserve data provenance? To make results reproducible and lawful and distinguish source conversions from original files. Why not report a synthetic benchmark as production performance? Workload, distribution, cache and infrastructure differ.
 
-Acceptance pending CI.
+Both synthetic and official-source acceptance jobs [passed](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50561411730). See [final report](FINAL_REPORT.md), [provenance evidence](evidence/provenance.json) and [full-data aggregate results](evidence/uci-results.json).

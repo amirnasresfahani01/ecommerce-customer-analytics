@@ -1,6 +1,6 @@
 # Advanced SQL Analytics — visual portfolio report
 
-> **Synthetic test data only.** These figures visualize verified fixture outputs, not the historical Online Retail dataset or actual business performance. Each phase has its own fixture; totals are not comparable or additive across phases. No customer-level data is included.
+> **Phases 1–7: synthetic test data only. Phase 8: verified official-source data.** Phases 1–7 visualize verified fixture outputs, not the historical Online Retail dataset or actual business performance. Phase 8 reports official-source aggregate results separately. Each phase has its own fixture; totals are not comparable or additive across phases. No customer-level data is included.
 
 ## Executive overview
 
@@ -76,9 +76,33 @@ Conditional 12-month gross-sales scenarios: low 52.500, base 105.000, high 157.5
 
 240,000 synthetic fact rows; 7 measurements per query per condition (42 total). All results equal an independent Python reference and preserve the before/after hashes. Broad aggregation did not benefit; the slight observed slowdown is not a robust regression estimate. Index storage increased from 5.16 to 21.70 MiB. [Method](../phase7/README.md) · [Measured JSON](../phase7/evidence/benchmark.json) · [Representative execution plans](../phase7/evidence/representative-plans.json) · [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50560230833). Single warm-cache runner; no claim about full retail data or production performance.
 
+## Phase 8 — verified official UCI source
+
+**Full-data SQL/Python integration passed.** Independent official workbook conversion; 541,909 ordered source records matched the historical CSV under documented normalization. Source: Chen, D. (2015). *Online Retail* [Dataset], UCI Machine Learning Repository, DOI [10.24432/C5BW33](https://doi.org/10.24432/C5BW33), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Figures are derived aggregate modifications of the licensed data. These are separate from synthetic phases 1–7.
+
+![Full-source monthly sales and KPIs](figures/uci-monthly-sales.svg)
+
+![Full-source data quality](figures/uci-data-quality.svg)
+
+![Full-source RFM](figures/uci-rfm-segments.svg)
+
+| Verified metric | Result |
+| --- | ---: |
+| Input rows | 541,909 |
+| Accepted sale lines | 392,692 |
+| Customers | 4,338 |
+| Countries | 37 |
+| Accepted sales (GBP) | 8,887,208.894 |
+| Provisional purchase keys | 18,532 |
+| AOV proxy (GBP) | 479.560160 |
+| Repeat customers | 2,845 (65.58%) |
+| Cohort cells verified | 169 |
+
+[Full-data aggregate evidence](../phase8/evidence/uci-results.json) · [Provenance and hashes](../phase8/evidence/provenance.json) · [Final CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50561411730) · [Acceptance and metric contract](../phase8/FINAL_REPORT.md). No row-level outputs newly published; no production performance, validated CLV or Power BI deployment claim.
+
 ## Reproducibility and interpretation
 
 - [Roadmap and exact verified revisions](../ROADMAP.md)
 - [Aggregate source values](fixture-results.json) — manually transcribed from the cited successful CI logs and existing verified roadmap; not an automated export.
 - Regenerate SVGs locally from the committed aggregate values: `node advanced_sql/reports/render.mjs` (Node.js, no dependencies). This only redraws the recorded values; to independently verify measurements, follow each phase README and run its fixture checks.
-- No new source or customer-level records published. Full-data SQL parity, production performance benchmarks, actual Power BI deployment and independent learner assessment remain pending. Monetary values are positive accepted sales, not net revenue or profit.
+- No new source or customer-level records published. Production performance benchmarks, actual Power BI deployment and independent learner assessment remain pending. Monetary values are positive accepted sales, not net revenue or profit.
