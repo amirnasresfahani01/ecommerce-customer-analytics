@@ -49,3 +49,6 @@ Invoice date and customer/country are recorded at line grain until functional de
 
 ## Phase 3
 [Advanced SQL and BI views](phase3/README.md) — synthetic CI passed; see [evidence](ROADMAP.md#phase-3-evidence--adv-sql-phase-03).
+
+## Phase 4
+[RFM customer segmentation](phase4/README.md) — three synthetic populations passed; see [evidence](ROADMAP.md#phase-4-evidence--adv-sql-phase-04).
