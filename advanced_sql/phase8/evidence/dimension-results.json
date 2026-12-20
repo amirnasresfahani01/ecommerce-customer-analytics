@@ -1,0 +1,71 @@
+{
+  "accepted_sales_mills": 8887208894,
+  "all_compared_equal": true,
+  "checks": {
+    "country_rank": 37,
+    "customer_invoice": 18532,
+    "customer_summary": 4338,
+    "invoice_profile": 18532,
+    "product_rank": 3665
+  },
+  "distinct_invoice_ids": 18532,
+  "distinct_stock_codes": 3665,
+  "multi_country_invoice_ids": 0,
+  "multi_customer_invoice_ids": 0,
+  "multi_date_invoice_ids": 0,
+  "multi_month_purchase_keys": 0,
+  "scope": "uci",
+  "top_products_min_10_buyers": [
+    {
+      "customers": 881,
+      "sales_mills": 142264750,
+      "stock_code": "22423"
+    },
+    {
+      "customers": 856,
+      "sales_mills": 100547450,
+      "stock_code": "85123A"
+    },
+    {
+      "customers": 635,
+      "sales_mills": 85040540,
+      "stock_code": "85099B"
+    },
+    {
+      "customers": 138,
+      "sales_mills": 81416730,
+      "stock_code": "23166"
+    },
+    {
+      "customers": 331,
+      "sales_mills": 77803960,
+      "stock_code": "POST"
+    },
+    {
+      "customers": 708,
+      "sales_mills": 68785230,
+      "stock_code": "47566"
+    },
+    {
+      "customers": 678,
+      "sales_mills": 56413030,
+      "stock_code": "84879"
+    },
+    {
+      "customers": 197,
+      "sales_mills": 53419930,
+      "stock_code": "M"
+    },
+    {
+      "customers": 450,
+      "sales_mills": 51251240,
+      "stock_code": "23084"
+    },
+    {
+      "customers": 175,
+      "sales_mills": 47348350,
+      "stock_code": "22502"
+    }
+  ],
+  "total_units": 5152002
+}

@@ -34,8 +34,10 @@
 
 ## Acceptance boundaries
 
-Official-source comparison is of the documented projections and metrics, not all conceivable inputs or product-level BI views. Python and Spark agreement in the pre-existing pipeline used accepted facts, not independent cleaning. Existing historic screenshots and customer-level files remain as historical material; review before redistribution, no new row-level outputs. Power BI is not deployed. Data licence does not replace privacy review. Local-only Compose credentials; reserved disposable project names must not be used by existing databases. Docker image major tag is not immutable; verified benchmark records actual image identity. No personal skill certification. The project is suitable for technical review as AI-assisted development; the candidate should demonstrate personal implementation and understanding before claiming skills on CV.
+Official-source comparison is of the documented projections and metrics, not all conceivable inputs. RC1 independently checks all product ranks, invoice profiles, customer-invoice groups, country ranks and customer summaries on the full source. Python and Spark agreement in the pre-existing pipeline used accepted facts, not independent cleaning. Existing historic screenshots and customer-level files remain as historical material; review before redistribution, no new row-level outputs. Power BI is not deployed. Data licence does not replace privacy review. Local-only Compose credentials; the final integration uses a fresh UUID-suffixed disposable project. Docker image major tag is not immutable; verified benchmark records actual image identity. No personal skill certification. The project is suitable for technical review as AI-assisted development; the candidate should demonstrate personal implementation and understanding before claiming skills on CV.
 
 ## Interview / independent assessment
 
 Reproduce the synthetic pipeline from a clean clone, write an independent customer-month and retention query, reconcile sales, inspect one EXPLAIN plan, explain cost/benefit and demonstrate the provenance check. Record the code, output, reasoning and limitations. Do not claim completion until assessed.
+
+[Release candidate review](RELEASE_REVIEW.md) · [Full-source dimension results](evidence/dimension-results.json).

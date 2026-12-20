@@ -28,6 +28,8 @@ Evidence is separated into historical notebook/tool demonstrations, measured ful
 
 Python and Spark agreed on country and customer aggregates over the same accepted facts. Cleaning and scoring were performed by Python; the final official-source PostgreSQL integration now independently verifies the defined SQL/Python comparisons. No full-data performance speedup is claimed. Missing customer IDs are the largest exclusion category and may introduce selection bias.
 
+[**Release review (draft PR #12)**](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/pull/12) · [RC1 acceptance checklist](advanced_sql/phase8/RELEASE_REVIEW.md)
+
 ## PostgreSQL analytics
 
 ![Advanced SQL architecture — synthetic module](advanced_sql/reports/figures/architecture.svg)
@@ -48,6 +50,10 @@ The additive SQL module implements raw staging, deterministic validation, dimens
 ![Verified official-source SQL monthly sales](advanced_sql/reports/figures/uci-monthly-sales.svg)
 
 [Official UCI comparison and hashes](advanced_sql/phase8/evidence/provenance.json) · [Measured full-source SQL results](advanced_sql/phase8/evidence/uci-results.json)
+
+![Verified stock-code revenue ranking](advanced_sql/reports/figures/uci-top-stock-codes.svg)
+
+[Full-source dimension and invoice verification](advanced_sql/phase8/evidence/dimension-results.json) — 45,104 additional view rows matched Python.
 
 ![Synthetic cohort retention preview](advanced_sql/reports/figures/cohort-retention.svg)
 

@@ -77,3 +77,5 @@ The historical screenshots do not prove a current cluster, secure production dat
 ## Presentation policy
 
 For every new analytical phase: commit readable code, fixture definitions, independent verification, metric/grain contract, a concise English result report and charts derived from measured results. Link the evidence from the landing page or visual report. Distinguish original historical outputs, synthetic checks and measured source-data results. Preserve original material; no fabricated screenshots, metrics or skill claims. Keep sensitive/row-level exports local.
+
+[RC1 official-source stock-code revenue chart](../advanced_sql/reports/figures/uci-top-stock-codes.svg) · [Release review](../advanced_sql/phase8/RELEASE_REVIEW.md).

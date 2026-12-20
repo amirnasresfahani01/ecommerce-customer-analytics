@@ -4,7 +4,7 @@
 
 ## Executive overview
 
-PostgreSQL 16.16 implements a reproducible line-grain pipeline, independent raw validation, BI views, tie-aware RFM cohort retention and financial analytics. Python reference checks and SQL assertions passed for the six fixture acceptance gates and the synthetic performance benchmark. The original Python/Spark module and historical reports remain separate.
+PostgreSQL 16.16 implements a reproducible line-grain pipeline, independent raw validation, BI views, tie-aware RFM, cohort retention and financial analytics. Python reference checks and SQL assertions passed for the six fixture acceptance gates and the synthetic performance benchmark. The original Python/Spark module and historical reports remain separate.
 
 ![SQL pipeline architecture](figures/architecture.svg)
 
@@ -99,6 +99,13 @@ Conditional 12-month gross-sales scenarios: low 52.500, base 105.000, high 157.5
 | Cohort cells verified | 169 |
 
 [Full-data aggregate evidence](../phase8/evidence/uci-results.json) · [Provenance and hashes](../phase8/evidence/provenance.json) · [Final CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50561411730) · [Acceptance and metric contract](../phase8/FINAL_REPORT.md). No row-level outputs newly published; no production performance, validated CLV or Power BI deployment claim.
+
+
+## Release-candidate verification — product and invoice views
+
+![Official-source stock-code revenue ranking](figures/uci-top-stock-codes.svg)
+
+Independent Python comparison passed for all 45,104 additional view rows: 3,665 stock-code ranks, 18,532 invoice profiles, 18,532 customer-invoice groups, 37 country ranks, 4,338 customer summaries. Total units: 5,152,002; accepted sales unchanged at GBP 8,887,208.894. Within accepted data, no invoice IDs span distinct customers, dates or countries and no customer-invoice key spans calendar months. This is observed data behavior, not a verified universal order definition. Stock codes may represent service charges or postage, not only merchandise. The top-ten chart excludes codes with fewer than ten observed buyers; this is a conservative presentation rule, not formal anonymity certification. [Aggregate evidence](../phase8/evidence/dimension-results.json) · [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50562206854).
 
 ## Reproducibility and interpretation
 
