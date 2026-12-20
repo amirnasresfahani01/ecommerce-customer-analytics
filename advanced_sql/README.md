@@ -52,3 +52,6 @@ Invoice date and customer/country are recorded at line grain until functional de
 
 ## Phase 4
 [RFM customer segmentation](phase4/README.md) — three synthetic populations passed; see [evidence](ROADMAP.md#phase-4-evidence--adv-sql-phase-04).
+
+## Phase 5
+[Cohort retention analysis](phase5/README.md) — two synthetic populations passed; see [evidence](ROADMAP.md#phase-5-evidence--adv-sql-phase-05).
