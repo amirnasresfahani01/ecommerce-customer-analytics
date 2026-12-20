@@ -120,5 +120,52 @@
       }
     ],
     "horizon": 12
+  },
+  "phase6": {
+    "run": 50559812903,
+    "population": "mixed",
+    "accepted_sales_mills": 19000,
+    "customers": 4,
+    "purchase_keys": 7,
+    "repeat_customers": 3,
+    "aov_proxy_mills": "2714.285714",
+    "sales_per_customer_mills": 4750,
+    "repeat_customer_pct": 75,
+    "scenarios": [
+      [
+        "Low",
+        0.5,
+        52500
+      ],
+      [
+        "Base",
+        1,
+        105000
+      ],
+      [
+        "High",
+        1.5,
+        157500
+      ]
+    ],
+    "horizon_months": 12,
+    "pareto": [
+      {
+        "customers": 0,
+        "sales": 0
+      },
+      {
+        "customers": 25,
+        "sales": 36.842105
+      },
+      {
+        "customers": 100,
+        "sales": 100
+      }
+    ],
+    "top20_with_ties": {
+      "customer_pct": 25,
+      "sales_pct": 36.842105
+    }
   }
 }

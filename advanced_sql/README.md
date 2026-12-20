@@ -60,3 +60,6 @@ Invoice date and customer/country are recorded at line grain until functional de
 
 ## Phase 5
 [Cohort retention analysis](phase5/README.md) — two synthetic populations passed; see [evidence](ROADMAP.md#phase-5-evidence--adv-sql-phase-05).
+
+## Phase 6
+[Revenue and customer value](phase6/README.md) — two synthetic populations passed; [evidence](ROADMAP.md#phase-6-evidence--adv-sql-phase-06).

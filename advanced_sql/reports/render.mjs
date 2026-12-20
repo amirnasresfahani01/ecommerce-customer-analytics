@@ -38,3 +38,31 @@ function render(d){
 const data=JSON.parse(readFileSync(new URL('./fixture-results.json',import.meta.url),'utf8'));
 mkdirSync(new URL('./figures/',import.meta.url),{recursive:true});
 for(const [name,svg] of Object.entries(render(data))) writeFileSync(new URL('./figures/'+name,import.meta.url),svg);
+
+function renderValue(d){
+ const p=d.phase6;if(!p)return {};
+ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const t=(x,y,s,size=18,fill="#18334a",weight=400,anchor="start")=>`<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${size}" fill="${fill}" font-weight="${weight}" text-anchor="${anchor}">${esc(s)}</text>`;
+ const rect=(x,y,w,h,fill,rx=8,stroke="none")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}"/>`;
+ const line=(x1,y1,x2,y2,stroke="#d9e3eb",width=1)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}"/>`;
+ const frame=(title,sub,h,body,foot)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${h}" viewBox="0 0 1000 ${h}" role="img"><title>${esc(title)}</title><desc>${esc(sub+" "+foot)}</desc>${rect(0,0,1000,h,"#f4f7fa",0)}${rect(24,22,952,h-44,"#ffffff",12,"#dbe5ed")}${t(48,58,"ADVANCED SQL ANALYTICS  /  SYNTHETIC TEST DATA",13,"#087d80",700)}${t(48,97,title,29,"#18334a",700)}${t(48,125,sub,15,"#52697c")}${body}${line(48,h-57,952,h-57)}${t(48,h-35,foot,12,"#52697c")}</svg>\n`;
+ const money=m=>(Number(m)/1000).toFixed(3);
+ let body="";
+ const metrics=[["Accepted sales",money(p.accepted_sales_mills),"Source-currency units"],["Purchase keys",p.purchase_keys,"Customer + invoice"],["AOV proxy",money(p.aov_proxy_mills),"Sales / purchase keys"],["Repeat customers",`${p.repeat_customer_pct}%`,`${p.repeat_customers} of ${p.customers} customers`]];
+ metrics.forEach(([label,v,sub],i)=>{let x=48+i*228;body+=rect(x,156,214,105,"#edf3f8")+t(x+14,180,label,14,"#52697c",700)+t(x+14,216,v,28,"#18334a",700)+t(x+14,240,sub,12,"#52697c");});
+ body+=t(48,300,"Conditional 12-month gross-sales scenarios",19,"#18334a",700);
+ const max=Math.max(...p.scenarios.map(s=>s[2]));
+ p.scenarios.forEach(([label,factor,v],i)=>{const y=325+i*45;body+=t(48,y+19,`${label} (${factor}×)`,15,"#18334a",600)+rect(200,y,580,25,"#edf3f8",4)+rect(200,y,v/max*580,25,["#88b8c5","#087d80","#1d526c"][i],4)+t(800,y+19,money(v),16,"#18334a",700);});
+ body+=t(48,472,"Assumptions: constant historical monthly run rate × 12 × multiplier; no margin, discount or churn model.",13,"#52697c");
+ const dashboard=frame("Revenue KPIs & customer value","Four synthetic customers; historical sales and forward scenarios are separate.",550,body,`Source: successful phase 6 CI run ${p.run}. Scenario values are not validated predictions.`);
+ body="";
+ const x=v=>110+v*5.9,y=v=>397-v*2.35;
+ [0,25,50,75,100].forEach(v=>{body+=line(x(0),y(v),x(100),y(v))+t(96,y(v)+5,`${v}%`,12,"#52697c",400,"end")+t(x(v),418,`${v}%`,12,"#52697c",400,"middle");});
+ body+=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(100)}" y2="${y(100)}" stroke="#92a5b6" stroke-width="2" stroke-dasharray="6 5"/><polyline points="${p.pareto.map(a=>`${x(a.customers)},${y(a.sales)}`).join(" ")}" fill="none" stroke="#087d80" stroke-width="3"/>`;
+ p.pareto.forEach(a=>body+=`<circle cx="${x(a.customers)}" cy="${y(a.sales)}" r="5" fill="#087d80"/>`);
+ body+=t(405,443,"Cumulative customer share (descending value)",13,"#52697c",400,"middle")+t(110,149,"Cumulative accepted-sales share",13,"#52697c");
+ body+=rect(735,185,210,165,"#e8f4f5")+t(750,210,"Top 20% incl. ties",15,"#087d80",700)+t(750,247,`${p.top20_with_ties.customer_pct}%`,25,"#18334a",700)+t(750,267,"of customers",13,"#52697c")+t(750,304,`${p.top20_with_ties.sales_pct.toFixed(2)}%`,25,"#18334a",700)+t(750,324,"of accepted sales",13,"#52697c");
+ const pareto=frame("Customer value concentration","Equal monetary values remain in the same tier; no arbitrary tie split.",510,body,`Source: successful phase 6 CI run ${p.run}. Synthetic fixture, not a population estimate.`);
+ return {"finance-kpi.svg":dashboard,"customer-pareto.svg":pareto};
+}
+for(const [name,svg] of Object.entries(renderValue(data))) writeFileSync(new URL('./figures/'+name,import.meta.url),svg);
