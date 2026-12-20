@@ -1,10 +1,10 @@
 name: Portfolio presentation checks
 on:
   push:
-    branches: [feature/advanced-sql-analytics]
-    paths: ['README.md', 'docs/portfolio-evidence.md', 'advanced_sql/reports/**', '.github/workflows/portfolio.yml']
+    branches: [main, feature/advanced-sql-analytics]
+    paths: ['README.md', 'docs/**', 'CHANGELOG.md', 'advanced_sql/phase8/**', 'advanced_sql/reports/**', '.github/workflows/portfolio.yml']
   pull_request:
-    paths: ['README.md', 'docs/portfolio-evidence.md', 'advanced_sql/reports/**', '.github/workflows/portfolio.yml']
+    paths: ['README.md', 'docs/**', 'CHANGELOG.md', 'advanced_sql/phase8/**', 'advanced_sql/reports/**', '.github/workflows/portfolio.yml']
   workflow_dispatch:
 permissions:
   contents: read

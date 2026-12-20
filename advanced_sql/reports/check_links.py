@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
-DOCS = ["README.md", "docs/portfolio-evidence.md", "advanced_sql/reports/README.md", "advanced_sql/phase8/RELEASE_REVIEW.md", "advanced_sql/phase8/FINAL_REPORT.md", "advanced_sql/phase8/README.md"]
+DOCS = ["README.md", "docs/portfolio-evidence.md", "advanced_sql/reports/README.md", "advanced_sql/phase8/RELEASE_REVIEW.md", "advanced_sql/phase8/FINAL_REPORT.md", "advanced_sql/phase8/README.md", "docs/employer-review.md", "docs/publication-review.md", "CHANGELOG.md"]
 checked=0
 for name in DOCS:
     p=ROOT/name

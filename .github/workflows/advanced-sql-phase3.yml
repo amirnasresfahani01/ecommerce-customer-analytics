@@ -1,7 +1,7 @@
 name: Advanced SQL BI views fixture
 on:
   push:
-    branches: [feature/advanced-sql-analytics]
+    branches: [main, feature/advanced-sql-analytics]
     paths: ['advanced_sql/**', '.github/workflows/advanced-sql-phase3.yml']
   pull_request:
     paths: ['advanced_sql/**', '.github/workflows/advanced-sql-phase3.yml']

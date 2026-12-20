@@ -8,6 +8,7 @@ Python 3.12, Docker Compose v2, Linux/Bash or WSL. Run from repository root.
 WORK="$(mktemp -d)"
 python advanced_sql/phase5/fixture.py "$WORK/raw.csv" cross_year
 bash advanced_sql/phase8/run.sh "$WORK" synthetic
+python -m advanced_sql.phase8.check_evidence "$WORK" synthetic
 ```
 For the official source use a new temporary directory:
 ```bash
@@ -16,6 +17,7 @@ python -m pip install openpyxl==3.1.5 et-xmlfile==2.0.0
 curl --fail --location --proto '=https' 'https://archive.ics.uci.edu/static/public/352/online%2Bretail.zip' -o "$WORK/uci.zip"
 python -m advanced_sql.phase8.convert_uci "$WORK/uci.zip" "$WORK" data/raw/online_retail.csv
 bash advanced_sql/phase8/run.sh "$WORK" uci
+python -m advanced_sql.phase8.check_evidence "$WORK" uci
 ```
 Inspect provenance.json and integration-summary.json; all other exports remain local and should be removed securely when no longer needed. The integration uses a fresh UUID-suffixed Compose project per run and removes only that project's volume; local exports remain in the supplied directory (CI removes its own temporary directory). Private output permissions are set by umask 077.
 
@@ -28,3 +30,6 @@ Without copying project SQL, explain and implement one customer-month query, der
 Both synthetic and official-source acceptance jobs [passed](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50561411730). See [final report](FINAL_REPORT.md), [provenance evidence](evidence/provenance.json) and [full-data aggregate results](evidence/uci-results.json).
 
 [RC1 dimension results](evidence/dimension-results.json) · [Release review](RELEASE_REVIEW.md) · [Successful integration CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50562206854).
+
+## Evidence drift guard
+The committed JSON baselines are compared exactly with newly generated aggregate evidence (including source hashes). Any upstream archive change or changed metric must be investigated before a baseline is updated. This checks reproducibility, not a guarantee of upstream availability. Six unit checks cover matching evidence, source/aggregate/dimension drift and missing files.

@@ -2,9 +2,9 @@ name: Advanced SQL final integration
 on:
   push:
     branches: [main, feature/advanced-sql-analytics]
-    paths: ['advanced_sql/phase[2-6]/**', 'advanced_sql/phase8/**', 'advanced_sql/compose.yml', 'retail_pipeline.py', '.github/workflows/advanced-sql-phase8.yml']
+    paths: ['advanced_sql/phase[2-6]/**', 'advanced_sql/phase8/**', 'advanced_sql/compose.yml', 'retail_pipeline.py', 'data/raw/online_retail.csv', '.github/workflows/advanced-sql-phase8.yml']
   pull_request:
-    paths: ['advanced_sql/phase[2-6]/**', 'advanced_sql/phase8/**', 'advanced_sql/compose.yml', 'retail_pipeline.py', '.github/workflows/advanced-sql-phase8.yml']
+    paths: ['advanced_sql/phase[2-6]/**', 'advanced_sql/phase8/**', 'advanced_sql/compose.yml', 'retail_pipeline.py', 'data/raw/online_retail.csv', '.github/workflows/advanced-sql-phase8.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,10 +37,16 @@ jobs:
             curl --fail --location --proto '=https' --retry 2 --max-time 120 'https://archive.ics.uci.edu/static/public/352/online%2Bretail.zip' -o "$WORK/uci.zip"
             python -m advanced_sql.phase8.convert_uci "$WORK/uci.zip" "$WORK" data/raw/online_retail.csv
           fi
+      - name: Test evidence drift guard
+        run: python -m unittest advanced_sql.phase8.test_check_evidence -v
       - name: Integrate SQL and independent Python reference
         env:
           SCOPE: ${{ matrix.scope }}
         run: bash advanced_sql/phase8/run.sh "$WORK" "$SCOPE"
+      - name: Reconcile regenerated evidence with pinned baseline
+        env:
+          SCOPE: ${{ matrix.scope }}
+        run: python -m advanced_sql.phase8.check_evidence "$WORK" "$SCOPE"
       - name: Remove temporary source and row-level exports
         if: always()
         run: |

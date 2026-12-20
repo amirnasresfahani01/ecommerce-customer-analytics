@@ -20,3 +20,6 @@
 
 ## Reproduction and limits
 [Full-source integration](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50562206854) · [Final report](FINAL_REPORT.md) · [Data provenance](../../docs/data-provenance.md) · [Visual report](../reports/README.md). No deployed Power BI, validated predictive CLV, production load benchmark, formal privacy certification or individual skill assessment. Dataset coverage and order semantics remain observational. Docker image tag is not immutable; current CI uses an isolated disposable database. Dependency-upgrade PRs are outside the SQL release scope.
+
+## RC2 — release-readiness changes
+RC1 passed all 19 observed push/PR workflow runs on head 512814be72157ad23d00092d2b7d14e507c9d01a. Main subsequently advanced independently to e84abb83e9a4f6f89fde582d9dc5d690ca6f0173 (AGENTS.md only); the development branch incorporates that commit without altering main. RC2 adds pinned evidence comparison, negative tests, main-branch CI triggers, concise employer guide and documented publication-risk review. See [changelog](../../CHANGELOG.md), [employer guide](../../docs/employer-review.md), [publication review](../../docs/publication-review.md). RC2 runtime evidence is tracked in PR #12; owner approval and legacy privacy review remain outstanding.
