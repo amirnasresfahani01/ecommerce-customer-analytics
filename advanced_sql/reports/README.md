@@ -1,0 +1,51 @@
+# Advanced SQL Analytics — visual portfolio report
+
+> **Synthetic test data only.** These figures visualize verified fixture outputs, not the historical Online Retail dataset or actual business performance. Each phase has its own fixture; totals are not comparable or additive across phases. No customer-level data is included.
+
+## Executive overview
+
+PostgreSQL 16.16 implements a reproducible line-grain pipeline, independent raw validation, BI views, tie-aware RFM and cohort retention. Python reference checks and SQL assertions passed for the five fixture acceptance gates. The original Python/Spark module and historical reports remain separate.
+
+![SQL pipeline architecture](figures/architecture.svg)
+
+## Phase 1 — relational foundation
+
+Five synthetic accepted facts, two customers, two countries, 1.602 source-currency units. Foreign keys, positive-value checks and repeat-load rejection passed. [CI evidence](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50474866776).
+
+## Phase 2 — data quality
+
+![Data quality reason counts](figures/data-quality.svg)
+
+30 input rows, 10 accepted, 14 invalid, 4 non-sale, 1 duplicate, 1 missing customer; accepted sales 14.868. Row-level decisions and accepted facts matched Python. [CI evidence](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50549966987).
+
+## Phase 3 — BI views and monthly sales
+
+![Monthly and cumulative accepted sales](figures/monthly-sales.svg)
+
+| Month | Accepted sales | Cumulative | MoM |
+|---|---:|---:|---:|
+| Jan 2024 | 10.000 | 10.000 | N/A |
+| Feb 2024 | 0.000 | 10.000 | −100% |
+| Mar 2024 | 5.000 | 15.000 | undefined (zero denominator) |
+| Apr 2024 | 4.000 | 19.000 | −20% |
+
+Eight views; six exported view results (30 rows) checked against Python. [CI evidence](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50550384573).
+
+## Phase 4 — RFM customer segmentation
+
+![RFM segments](figures/rfm-segments.svg)
+
+Mixed fixture: 10 customers, 28 accepted lines, 163.000 accepted-sales units. Tied and singleton populations tested separately. 14 customer rows and 15 segment summary rows compared across three independent populations. [CI evidence](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50557174114). RFM labels are descriptive rules, not calibrated churn probabilities.
+
+## Phase 5 — cohort retention
+
+![Retention matrix](figures/cohort-retention.svg)
+
+Cross-year fixture: 52 cells, including 40 censored cells. The one-month fixture adds 13 cells, for 65 compared in total. Reactivation causes monthly retention to increase after inactivity. First observed purchase is not verified acquisition; boundary months may be partial. [CI evidence](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50557521719).
+
+## Reproducibility and interpretation
+
+- [Roadmap and exact verified revisions](../ROADMAP.md)
+- [Aggregate source values](fixture-results.json) — manually transcribed from the cited successful CI logs and existing verified roadmap; not an automated export.
+- Regenerate SVGs locally from the committed aggregate values: `node advanced_sql/reports/render.mjs` (Node.js, no dependencies). This only redraws the recorded values; to independently verify measurements, follow each phase README and run its fixture checks.
+- No new source or customer-level records published. Full-data SQL parity, performance benchmarks, actual Power BI deployment and independent learner assessment remain pending. Monetary values are positive accepted sales, not net revenue or profit.
