@@ -63,3 +63,6 @@ Invoice date and customer/country are recorded at line grain until functional de
 
 ## Phase 6
 [Revenue and customer value](phase6/README.md) — two synthetic populations passed; [evidence](ROADMAP.md#phase-6-evidence--adv-sql-phase-06).
+
+## Phase 7
+[SQL performance benchmark](phase7/README.md) — measured on synthetic data; [evidence](ROADMAP.md#phase-7-evidence--adv-sql-phase-07).
