@@ -1,0 +1,51 @@
+name: Publish approved SQL portfolio release
+on:
+  push:
+    branches: [release/sql-v1.0.0]
+    paths: ['.github/workflows/publish-sql-v1.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Publish stable release of exact approved main commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: amirnasresfahani01/ecommerce-customer-analytics
+          TARGET: 75ad6529afa937b796be561f71269cb5dfd07730
+          TAG: sql-v1.0.0
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$TARGET"
+          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite." >&2
+            exit 1
+          fi
+          cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
+          ## Advanced SQL Analytics — stable portfolio release
+
+          Owner-approved merge of PR #12. All 20 observed pre-merge CI runs passed. The merged tree exactly matches the tested revision.
+
+          ### Highlights
+          - PostgreSQL 16 pipeline with row-level data quality, dimensional analytics, advanced SQL views, RFM, cohort retention and financial KPIs.
+          - Verified official UCI Online Retail input: 541,909 source records; 392,692 accepted lines; 4,338 customers; 37 countries; GBP 8,887,208.894 accepted sales (not net revenue or profit).
+          - Independent Python comparison of defined full-data outputs, including 45,104 additional product, invoice and customer dimension rows.
+          - Measured 240,000-row synthetic performance benchmark with plans, 42 timing samples and index storage tradeoffs.
+          - Thirteen new reproducible SVG figures; original notebooks, screenshots, PDFs and historical files retained.
+          - Source: Chen (2015), UCI Online Retail, DOI 10.24432/C5BW33, CC BY 4.0. Derived aggregate outputs; no new customer-level records published.
+
+          ### Evidence and limitations
+          - [Technical report](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/blob/75ad6529afa937b796be561f71269cb5dfd07730/advanced_sql/phase8/FINAL_REPORT.md)
+          - [Visual portfolio](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/blob/75ad6529afa937b796be561f71269cb5dfd07730/advanced_sql/reports/README.md)
+          - [Full-data CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50563356649)
+          - [Publication preflight](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50563356797)
+          - [Merged PR](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/pull/12)
+
+          Benchmarks are synthetic and not a production performance guarantee. Future customer value is a conditional scenario, not predictive CLV. Power BI deployment and individual learner assessment remain pending. The bounded privacy review does not certify historical assets or all Git history. Historical data and materials are preserved as requested.
+          NOTES
+          gh release create "$TAG" --repo "$GH_REPO" --target "$TARGET" --title "Advanced SQL Analytics v1.0.0" --notes-file "$RUNNER_TEMP/release-notes.md" --latest
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha)" = "$TARGET"
+          gh release view "$TAG" --repo "$GH_REPO" --json tagName,isDraft,isPrerelease,url,targetCommitish
