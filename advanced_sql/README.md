@@ -4,7 +4,7 @@
 
 ![Cohort retention preview](reports/figures/cohort-retention.svg)
 
-Phase 1: relational foundation. Synthetic fixture CI passed on the implementation commit; see [acceptance evidence](ROADMAP.md#phase-1-evidence). Full-data SQL parity and learner assessment remain pending.
+Phase 1: relational foundation. Synthetic fixture CI passed on the implementation commit; see [acceptance evidence](ROADMAP.md#phase-1-evidence). Full-data integration now passed within the phase 8 scope; learner assessment remains pending.
 This additive module preserves the Python/Spark/Hadoop/MongoDB project. See [audit and roadmap](ROADMAP.md), [data provenance](../docs/data-provenance.md), and [training](LEARNING.md).
 
 ## Data contract
@@ -21,7 +21,7 @@ docker compose -p retail-sql-p1 -f advanced_sql/compose.yml exec -T db psql -X -
 ```
 Default input is a tiny synthetic fixture; test expectations only apply to that fixture. Schema creation and load intentionally fail on repeat rather than silently overwrite. To stop: `docker compose -p retail-sql-p1 -f advanced_sql/compose.yml down`. Only to reset this disposable database, use down -v (deletes its volume). No host database port is exposed. Local demo credential only, not for deployment. Image major version pinned (not immutable digest; record actual version for benchmarks).
 
-After confirming data rights, generate accepted_facts.csv locally with the existing pipeline and set SQL_INPUT_DIR to the absolute output directory before starting a separate fresh Compose project. Do not commit generated customer-level data. Full-data SQL/Python parity is not yet demonstrated; the fixture test must not be run against full data.
+After confirming data rights, generate accepted_facts.csv locally with the existing pipeline and set SQL_INPUT_DIR to the absolute output directory before starting a separate fresh Compose project. Do not commit generated customer-level data. Full-data SQL/Python parity is now demonstrated for the phase 8 defined comparisons; do not run phase-specific golden fixture assertions against full data.
 
 ## ERD
 ```mermaid
@@ -66,3 +66,6 @@ Invoice date and customer/country are recorded at line grain until functional de
 
 ## Phase 7
 [SQL performance benchmark](phase7/README.md) — measured on synthetic data; [evidence](ROADMAP.md#phase-7-evidence--adv-sql-phase-07).
+
+## Phase 8
+[Final integration and provenance](phase8/README.md) — synthetic and official-source checks passed; [final release-candidate report](phase8/FINAL_REPORT.md) · [evidence](ROADMAP.md#phase-8-evidence--adv-sql-phase-08).

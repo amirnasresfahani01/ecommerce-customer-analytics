@@ -1,0 +1,60 @@
+{
+  "accepted_sales_mills": 22000,
+  "all_compared_equal": true,
+  "aov_proxy_mills": "1833.333333",
+  "checks": {
+    "accepted_facts": 15,
+    "cohort_cells": 52,
+    "country_totals": 2,
+    "customer_rfm": 7,
+    "customer_scenarios": 21,
+    "decisions": 19,
+    "finance_kpi": 1,
+    "historical_customer_values": 7,
+    "monthly_finance": 5,
+    "pareto_tiers": 5,
+    "scenario_summaries": 3
+  },
+  "countries": 2,
+  "customers": 7,
+  "monthly_sales": [
+    {
+      "month": "2023-12-01",
+      "sales_mills": 7000
+    },
+    {
+      "month": "2024-01-01",
+      "sales_mills": 8000
+    },
+    {
+      "month": "2024-02-01",
+      "sales_mills": 0
+    },
+    {
+      "month": "2024-03-01",
+      "sales_mills": 4000
+    },
+    {
+      "month": "2024-04-01",
+      "sales_mills": 3000
+    }
+  ],
+  "purchase_keys": 12,
+  "repeat_customers": 4,
+  "rows": {
+    "accepted": 15,
+    "duplicate": 1,
+    "input_rows": 19,
+    "invalid": 0,
+    "missing_customer": 1,
+    "non_sale": 2
+  },
+  "scope": "synthetic",
+  "segments": {
+    "At Risk": 2,
+    "Champion": 2,
+    "Potential Loyalist": 2,
+    "Regular Customer": 1
+  },
+  "snapshot_date": "2024-04-07"
+}

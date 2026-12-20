@@ -87,3 +87,34 @@ function renderBenchmark(d){
  return {"performance-timing.svg":timing,"performance-buffers.svg":buffers};
 }
 for(const [name,svg] of Object.entries(renderBenchmark(data))) writeFileSync(new URL('./figures/'+name,import.meta.url),svg);
+
+function renderUci(d){
+ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const t=(x,y,s,size=18,fill="#18334a",weight=400,anchor="start")=>`<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${size}" fill="${fill}" font-weight="${weight}" text-anchor="${anchor}">${esc(s)}</text>`;
+ const rect=(x,y,w,h,fill,rx=8,stroke="none")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}"/>`;
+ const ln=(x1,y1,x2,y2,stroke="#d9e3eb",width=1)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}"/>`;
+ const frame=(title,sub,h,body,foot)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${h}" viewBox="0 0 1000 ${h}" role="img"><title>${esc(title)}</title><desc>${esc(sub+" "+foot)}</desc>${rect(0,0,1000,h,"#f4f7fa",0)}${rect(24,22,952,h-44,"#ffffff",12,"#dbe5ed")}${t(48,58,"VERIFIED FULL DATA  /  UCI ONLINE RETAIL",13,"#087d80",700)}${t(48,97,title,29,"#18334a",700)}${t(48,125,sub,15,"#52697c")}${body}${ln(48,h-57,952,h-57)}${t(48,h-35,foot,12,"#52697c")}</svg>\n`;
+ const fmt=n=>n.toLocaleString("en-US");
+ const source="Chen (2015), UCI Online Retail · DOI 10.24432/C5BW33 · CC BY 4.0 · SQL/Python CI 50561411730.";
+ let body="";
+ const metrics=[["Source rows",fmt(d.rows.input_rows)],["Accepted lines",fmt(d.rows.accepted)],["Customers",fmt(d.customers)],["Accepted sales","£"+(d.accepted_sales_mills/1000/1e6).toFixed(3)+"M"]];
+ metrics.forEach(([label,v],i)=>{let x=48+i*228;body+=rect(x,151,214,77,"#edf3f8")+t(x+13,176,label,13,"#52697c",700)+t(x+13,209,v,25,"#18334a",700);});
+ body+=t(48,260,"Monthly accepted sales (£ thousands)",17,"#18334a",700);
+ const max=1200,y=v=>465-v/max*180;
+ [0,300,600,900,1200].forEach(v=>{body+=ln(98,y(v),945,y(v))+t(89,y(v)+4,fmt(v),11,"#52697c",400,"end");});
+ d.monthly_sales.forEach((v,i)=>{const a=v.sales_mills/1e6,x=114+i*64;body+=rect(x,y(a),45,465-y(a),i===0||i===d.monthly_sales.length-1?"#86b7c1":"#087d80",3)+t(x+22.5,y(a)-7,Math.round(a),10,"#18334a",600,"middle")+t(x+22.5,483,v.month.slice(0,7).slice(2),10,"#52697c",400,"middle");});
+ body+=t(48,517,"First and last months flagged as potentially partial; December 2011 ends on 9 December.",13,"#52697c");
+ const monthly=frame("Retail sales | Full-source verification","541,909 official source records; all defined SQL/Python comparisons passed.",590,body,source);
+ body="";
+ const segs=["Champion","Loyal Customer","Potential Loyalist","At Risk","Regular Customer"];
+ segs.forEach((label,i)=>{const n=d.segments[label]||0,yy=163+i*52;body+=t(48,yy+22,label,16,"#18334a",600)+rect(270,yy,540,27,"#edf3f8",4)+rect(270,yy,540*n/d.customers,27,["#087d80","#3483a0","#68a8b7","#bb5d53","#879caf"][i],4)+t(830,yy+21,`${fmt(n)} (${(100*n/d.customers).toFixed(1)}%)`,15,"#18334a",700);});
+ body+=t(48,445,"Snapshot: "+d.snapshot_date+" · Relative midrank scoring · All customer labels matched Python.",14,"#52697c");
+ const rfm=frame("RFM | Full-source customer segmentation","4,338 observed customers; descriptive rules, not a churn prediction.",520,body,source);
+ body="";
+ const entries=[["Accepted",d.rows.accepted],["Missing customer",d.rows.missing_customer],["Non-sale",d.rows.non_sale],["Duplicate",d.rows.duplicate],["Invalid",d.rows.invalid]];
+ entries.forEach(([label,n],i)=>{const yy=165+i*53;body+=t(48,yy+22,label,16,"#18334a",600)+rect(270,yy,530,27,"#edf3f8",4)+rect(270,yy,530*n/d.rows.input_rows,27,["#087d80","#d3a04b","#bb5d53","#879caf","#a4b2bf"][i],4)+t(820,yy+21,`${fmt(n)} (${(100*n/d.rows.input_rows).toFixed(2)}%)`,14,"#18334a",700);});
+ const quality=frame("Data quality | Full-source reconciliation","One outcome per source row; missing identifiers create selection bias.",500,body,source);
+ return {"uci-monthly-sales.svg":monthly,"uci-rfm-segments.svg":rfm,"uci-data-quality.svg":quality};
+}
+const official=JSON.parse(readFileSync(new URL('../phase8/evidence/uci-results.json',import.meta.url),'utf8'));
+for(const [name,svg] of Object.entries(renderUci(official))) writeFileSync(new URL('./figures/'+name,import.meta.url),svg);

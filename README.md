@@ -12,7 +12,7 @@ Python · PostgreSQL · Apache Spark · Hadoop · MongoDB · Docker · Jupyter
 
 An end-to-end retail analytics portfolio based on the Online Retail dataset, exploring purchase behavior, revenue concentration, customer segmentation and repeat activity. The original notebook and big-data demonstrations are preserved alongside a reproducible Python/Spark reference pipeline and a new PostgreSQL analytics module.
 
-Three evidence tracks are intentionally separated: historical notebook and tool demonstrations, measured full-input Python/Spark results, and independently verified **synthetic** PostgreSQL fixtures.
+Evidence is separated into historical notebook/tool demonstrations, measured full-input Python/Spark results, synthetic PostgreSQL fixtures/benchmarks, and final official-source PostgreSQL/Python integration.
 
 ## Verified results
 
@@ -26,13 +26,13 @@ Three evidence tracks are intentionally separated: historical notebook and tool 
 
 [Measured report and CI evidence](docs/verified-retail-dashboard.md) · [Aggregate JSON](docs/verified-retail-summary.json) · [Data provenance and rights](docs/data-provenance.md)
 
-Python and Spark agreed on country and customer aggregates over the same accepted facts. Cleaning and scoring were performed by Python; no independent full-data SQL parity or speedup has been established. Missing customer IDs are the largest exclusion category and may introduce selection bias.
+Python and Spark agreed on country and customer aggregates over the same accepted facts. Cleaning and scoring were performed by Python; the final official-source PostgreSQL integration now independently verifies the defined SQL/Python comparisons. No full-data performance speedup is claimed. Missing customer IDs are the largest exclusion category and may introduce selection bias.
 
 ## PostgreSQL analytics
 
 ![Advanced SQL architecture — synthetic module](advanced_sql/reports/figures/architecture.svg)
 
-The additive SQL module implements raw staging, deterministic validation, dimensional joins, BI views, tie-aware RFM, cohort retention and financial analytics. Seven phase gates have passed on independent synthetic fixtures.
+The additive SQL module implements raw staging, deterministic validation, dimensional joins, BI views, tie-aware RFM, cohort retention and financial analytics. Seven development gates passed on synthetic fixtures/benchmark, and the final full-source integration passed.
 
 | Module | Implementation | Evidence |
 | --- | --- | --- |
@@ -43,6 +43,11 @@ The additive SQL module implements raw staging, deterministic validation, dimens
 | Cohort retention | [SQL](advanced_sql/phase5/007_cohort.sql) / [Reference check](advanced_sql/phase5/verify.py) | [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50557521719) |
 | Finance and customer value | [SQL](advanced_sql/phase6/008_value.sql) / [Reference check](advanced_sql/phase6/verify.py) | [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50559812903) |
 | Performance benchmark | [SQL and benchmark harness](advanced_sql/phase7/) | [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50560230833) |
+| Final full-data integration | [Verification harness](advanced_sql/phase8/) / [Final report](advanced_sql/phase8/FINAL_REPORT.md) | [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50561411730) |
+
+![Verified official-source SQL monthly sales](advanced_sql/reports/figures/uci-monthly-sales.svg)
+
+[Official UCI comparison and hashes](advanced_sql/phase8/evidence/provenance.json) · [Measured full-source SQL results](advanced_sql/phase8/evidence/uci-results.json)
 
 ![Synthetic cohort retention preview](advanced_sql/reports/figures/cohort-retention.svg)
 
@@ -52,7 +57,7 @@ The additive SQL module implements raw staging, deterministic validation, dimens
 
 [Full visual SQL report](advanced_sql/reports/README.md) · [SQL setup and ERD](advanced_sql/README.md) · [Acceptance roadmap](advanced_sql/ROADMAP.md)
 
-Conditional customer-value scenarios are implemented; predictive CLV is not validated. Synthetic performance benchmarking is measured; final full-data verification remains planned. Power BI integration is a candidate use of the views, not a deployed dashboard. Fixture totals are not the real retail dataset.
+Conditional customer-value scenarios are implemented; predictive CLV is not validated. Synthetic performance benchmarking and defined full-data correctness verification are measured. No production performance or personal skill certification is claimed. Power BI integration is a candidate use of the views, not a deployed dashboard. Fixture totals are not the real retail dataset.
 
 ## Original analytics and engineering work
 
@@ -127,7 +132,7 @@ docs/            Evidence, data provenance and interpretation
 
 ## Limitations and responsible interpretation
 
-The canonical UCI dataset is attributed in [data provenance](docs/data-provenance.md); exact origin of the checked-in conversion remains unverified. Historical and current filtering rules differ. Accepted sales exclude returns and unidentified customers, so they are not profit. RFM labels do not predict churn. Customer-level extracts and local screenshots require review before broader redistribution. Original files are preserved, not re-published as new copies. No new raw data is introduced by this SQL extension.
+The canonical UCI dataset is attributed in [data provenance](docs/data-provenance.md); ordered normalized content equivalence with the official workbook is verified; historical acquisition and byte equivalence remain unverified. Historical and current filtering rules differ. Accepted sales exclude returns and unidentified customers, so they are not profit. RFM labels do not predict churn. Customer-level extracts and local screenshots require review before broader redistribution. Original files are preserved, not re-published as new copies. No new raw data is introduced by this SQL extension.
 
 **Author:** Amir Nasr Esfahani · Original project June 2026; SQL development December 2026.
 
