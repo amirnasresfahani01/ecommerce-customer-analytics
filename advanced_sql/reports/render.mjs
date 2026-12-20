@@ -118,3 +118,16 @@ function renderUci(d){
 }
 const official=JSON.parse(readFileSync(new URL('../phase8/evidence/uci-results.json',import.meta.url),'utf8'));
 for(const [name,svg] of Object.entries(renderUci(official))) writeFileSync(new URL('./figures/'+name,import.meta.url),svg);
+
+function renderProducts(d){
+ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ const t=(x,y,s,size=16,fill="#18334a",weight=400)=>`<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${size}" fill="${fill}" font-weight="${weight}">${esc(s)}</text>`;
+ const rect=(x,y,w,h,fill,rx=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"/>`;
+ const a=d.top_products_min_10_buyers,max=Math.max(...a.map(v=>v.sales_mills));
+ let body=rect(0,0,1000,690,"#f4f7fa",0)+rect(24,22,952,646,"#fff",12)+t(48,58,"VERIFIED FULL DATA  /  UCI ONLINE RETAIL",13,"#087d80",700)+t(48,97,"Top stock codes by accepted sales",29,"#18334a",700)+t(48,125,"Only codes with ≥10 observed buyers; includes non-merchandise codes such as postage.",14,"#52697c");
+ a.forEach((v,i)=>{const y=152+i*42;body+=t(48,y+21,v.stock_code,15,"#18334a",700)+rect(165,y,560,26,"#edf3f8")+rect(165,y,560*v.sales_mills/max,26,"#087d80")+t(742,y+19,"£"+(v.sales_mills/1000).toLocaleString("en-GB",{maximumFractionDigits:2}),15,"#18334a",600);});
+ body+=t(48,600,"Source: Chen (2015), UCI Online Retail · CC BY 4.0 · DOI 10.24432/C5BW33",13,"#52697c")+t(48,624,"SQL/Python parity: CI 50562206854 · 3,665 stock codes compared · no customer identifiers.",13,"#52697c");
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="690" viewBox="0 0 1000 690" role="img"><title>Top stock codes by accepted sales</title><desc>Ten stock codes ranked by accepted sales among codes with at least ten buyers; official-source aggregate results.</desc>${body}</svg>\n`;
+}
+const dimensions=JSON.parse(readFileSync(new URL('../phase8/evidence/dimension-results.json',import.meta.url),'utf8'));
+writeFileSync(new URL('./figures/uci-top-stock-codes.svg',import.meta.url),renderProducts(dimensions));
