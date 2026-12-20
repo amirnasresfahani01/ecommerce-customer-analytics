@@ -4,7 +4,7 @@
 
 ## Executive overview
 
-PostgreSQL 16.16 implements a reproducible line-grain pipeline, independent raw validation, BI views, tie-aware RFM and cohort retention. Python reference checks and SQL assertions passed for the five fixture acceptance gates. The original Python/Spark module and historical reports remain separate.
+PostgreSQL 16.16 implements a reproducible line-grain pipeline, independent raw validation, BI views, tie-aware RFM cohort retention and financial analytics. Python reference checks and SQL assertions passed for the six fixture acceptance gates. The original Python/Spark module and historical reports remain separate.
 
 ![SQL pipeline architecture](figures/architecture.svg)
 
@@ -42,6 +42,25 @@ Mixed fixture: 10 customers, 28 accepted lines, 163.000 accepted-sales units. Ti
 ![Retention matrix](figures/cohort-retention.svg)
 
 Cross-year fixture: 52 cells, including 40 censored cells. The one-month fixture adds 13 cells, for 65 compared in total. Reactivation causes monthly retention to increase after inactivity. First observed purchase is not verified acquisition; boundary months may be partial. [CI evidence](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50557521719).
+
+## Phase 6 — finance, Pareto and conditional customer value
+
+![Finance KPI and value scenarios](figures/finance-kpi.svg)
+
+![Customer value concentration](figures/customer-pareto.svg)
+
+| Mixed fixture metric | Result |
+| --- | ---: |
+| Accepted-sales units | 19.000 |
+| Customers | 4 |
+| Purchase keys | 7 |
+| AOV proxy (units) | 2.714286 |
+| Sales per customer (units) | 4.750 |
+| Repeat customers | 75% |
+| Top-20%-with-ties customer share | 25% |
+| Corresponding sales share | 36.842105% |
+
+Conditional 12-month gross-sales scenarios: low 52.500, base 105.000, high 157.500 units. These are illustrative assumptions, not a forecast or profit-based CLV. Cross-month keys, zero denominators and tie handling were tested. Two fixture populations and 38 view rows independently matched Python. [CI evidence](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50559812903) · [Metric contract](../phase6/README.md).
 
 ## Reproducibility and interpretation
 

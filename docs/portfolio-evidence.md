@@ -67,7 +67,8 @@ The historical screenshots do not prove a current cluster, secure production dat
 | [Data quality](../advanced_sql/reports/figures/data-quality.svg) | [Phase 2](../advanced_sql/phase2/README.md) |
 | [Monthly sales](../advanced_sql/reports/figures/monthly-sales.svg) | [Phase 3](../advanced_sql/phase3/README.md) |
 | [RFM](../advanced_sql/reports/figures/rfm-segments.svg) | [Phase 4](../advanced_sql/phase4/README.md) |
-| [Cohort retention](../advanced_sql/reports/figures/cohort-retention.svg) | [Phase 5](../advanced_sql/phase5/README.md) |
+| [Cohort retention](../advanced_sql/reports/figures/cohort-retention.svg) | [Phase 5](../advanced_sql/phase5/README.md) | 
+| [Finance KPI](../advanced_sql/reports/figures/finance-kpi.svg) / [Pareto](../advanced_sql/reports/figures/customer-pareto.svg) | [Phase 6](../advanced_sql/phase6/README.md) |
 
 [Visual report with aggregate values, source CI runs and regeneration instructions](../advanced_sql/reports/README.md).
 

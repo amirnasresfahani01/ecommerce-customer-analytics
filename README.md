@@ -32,7 +32,7 @@ Python and Spark agreed on country and customer aggregates over the same accepte
 
 ![Advanced SQL architecture — synthetic module](advanced_sql/reports/figures/architecture.svg)
 
-The additive SQL module implements raw staging, deterministic validation, dimensional joins, BI views, tie-aware RFM and cohort retention. Five phase gates have passed on independent synthetic fixtures.
+The additive SQL module implements raw staging, deterministic validation, dimensional joins, BI views, tie-aware RFM, cohort retention and financial analytics. Six phase gates have passed on independent synthetic fixtures.
 
 | Module | Implementation | Evidence |
 | --- | --- | --- |
@@ -41,12 +41,15 @@ The additive SQL module implements raw staging, deterministic validation, dimens
 | BI views | [SQL](advanced_sql/phase3/005_analytics.sql) / [Reference check](advanced_sql/phase3/verify.py) | [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50550384573) |
 | RFM | [SQL](advanced_sql/phase4/006_rfm.sql) / [Reference check](advanced_sql/phase4/verify.py) | [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50557174114) |
 | Cohort retention | [SQL](advanced_sql/phase5/007_cohort.sql) / [Reference check](advanced_sql/phase5/verify.py) | [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50557521719) |
+| Finance and customer value | [SQL](advanced_sql/phase6/008_value.sql) / [Reference check](advanced_sql/phase6/verify.py) | [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50559812903) |
 
 ![Synthetic cohort retention preview](advanced_sql/reports/figures/cohort-retention.svg)
 
+![Synthetic financial KPIs](advanced_sql/reports/figures/finance-kpi.svg)
+
 [Full visual SQL report](advanced_sql/reports/README.md) · [SQL setup and ERD](advanced_sql/README.md) · [Acceptance roadmap](advanced_sql/ROADMAP.md)
 
-Revenue/CLV, performance benchmarking and final full-data verification remain planned. Power BI integration is a candidate use of the views, not a deployed dashboard. Fixture totals are not the real retail dataset.
+Conditional customer-value scenarios are implemented; predictive CLV is not validated. Performance benchmarking and final full-data verification remain planned. Power BI integration is a candidate use of the views, not a deployed dashboard. Fixture totals are not the real retail dataset.
 
 ## Original analytics and engineering work
 
