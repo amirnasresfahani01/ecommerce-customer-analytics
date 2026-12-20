@@ -43,4 +43,4 @@ Fresh dedicated project per run; only disposable CI volume is deleted. Generated
 ## Learning (40 min)
 Exercise: derive first purchase month and distinct active customers per cohort month without copying SQL. Build a three-month example with reactivation, explain why rates can increase, then demonstrate the difference between zero and NULL in a matrix. Explain why averaging retention rates across different cohort sizes is misleading. Submit SQL and actual fixture results. Learner not assessed.
 Interview: What is a cohort? A group sharing an observed starting event or period. Why use distinct customer-month activity? Multiple purchases in a month must count as one active customer. What is right censoring? Later periods cannot be evaluated with available data and must not be encoded as zero. Can cohort retention increase? Yes, monthly activity allows customers to return after inactivity; survival is a different metric.
-Acceptance pending CI; original data and performance remain unverified.
+Synthetic acceptance [passed in CI](../ROADMAP.md#phase-5-evidence--adv-sql-phase-05); original data and performance remain unverified.
