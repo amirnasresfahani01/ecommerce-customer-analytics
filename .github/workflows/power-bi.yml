@@ -1,0 +1,44 @@
+name: Power BI SQL export acceptance
+on:
+  push:
+    branches: [main, feature/power-bi-sql-integration]
+    paths: ['power_bi/**', 'advanced_sql/**', 'data/raw/online_retail.csv', '.github/workflows/power-bi.yml']
+  pull_request:
+    paths: ['power_bi/**', 'advanced_sql/**', 'data/raw/online_retail.csv', '.github/workflows/power-bi.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [synthetic, uci]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Validate code and regression tests
+        run: |
+          bash -n power_bi/export.sh
+          python -m unittest power_bi.test_validate -v
+      - name: Export SQL model and reconcile (no row-level artifacts)
+        env:
+          SCOPE: ${{ matrix.scope }}
+        run: |
+          umask 077
+          WORK="$(mktemp -d)"
+          trap 'rm -rf -- "$WORK"' EXIT
+          if [ "$SCOPE" = synthetic ]; then
+            python advanced_sql/phase5/fixture.py "$WORK/raw.csv" cross_year
+            RAW="$WORK/raw.csv"
+          else
+            RAW=data/raw/online_retail.csv
+          fi
+          bash power_bi/export.sh "$RAW" "$WORK/bi" "$SCOPE"
+          test "$(cat "$WORK/bi/READY")" = "$SCOPE"
