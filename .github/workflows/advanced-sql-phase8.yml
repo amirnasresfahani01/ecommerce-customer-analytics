@@ -1,8 +1,10 @@
 name: Advanced SQL final integration
 on:
   push:
-    branches: [feature/advanced-sql-analytics]
-    paths: ['advanced_sql/phase8/**', '.github/workflows/advanced-sql-phase8.yml']
+    branches: [main, feature/advanced-sql-analytics]
+    paths: ['advanced_sql/phase[2-6]/**', 'advanced_sql/phase8/**', 'advanced_sql/compose.yml', 'retail_pipeline.py', '.github/workflows/advanced-sql-phase8.yml']
+  pull_request:
+    paths: ['advanced_sql/phase[2-6]/**', 'advanced_sql/phase8/**', 'advanced_sql/compose.yml', 'retail_pipeline.py', '.github/workflows/advanced-sql-phase8.yml']
   workflow_dispatch:
 permissions:
   contents: read
