@@ -1,0 +1,55 @@
+name: Advanced SQL cohort retention fixture
+on:
+  push:
+    branches: [feature/advanced-sql-analytics]
+    paths: ['advanced_sql/**', '.github/workflows/advanced-sql-phase5.yml']
+  pull_request:
+    paths: ['advanced_sql/**', '.github/workflows/advanced-sql-phase5.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cohort:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Prepare disposable fixtures
+        run: |
+          export SQL_INPUT_DIR="$RUNNER_TEMP/retail-sql-p5"
+          echo "SQL_INPUT_DIR=$SQL_INPUT_DIR" >> "$GITHUB_ENV"
+          for case in cross_year single; do
+            mkdir -p "$SQL_INPUT_DIR/$case"
+            python advanced_sql/phase5/fixture.py "$SQL_INPUT_DIR/$case/raw.csv" "$case"
+            python advanced_sql/phase2/stage.py "$SQL_INPUT_DIR/$case/raw.csv" "$SQL_INPUT_DIR/$case/staged.csv"
+          done
+      - name: Verify cohort grids
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose -p retail-sql-p5 -f advanced_sql/compose.yml up -d --wait
+          psql_db() { docker compose -p retail-sql-p5 -f advanced_sql/compose.yml exec -T db psql -X -v ON_ERROR_STOP=1 -U retail "$@"; }
+          python --version
+          psql_db -d retail -c 'SELECT version();'
+          for case in cross_year single; do
+            cp "$SQL_INPUT_DIR/$case/staged.csv" "$SQL_INPUT_DIR/staged.csv"
+            psql_db -d retail -c "CREATE DATABASE cohort_$case"
+            db() { psql_db -d "cohort_$case" "$@"; }
+            db -f /project/phase2/004_raw_clean.sql
+            db -f /project/phase3/005_analytics.sql
+            db -f /project/phase4/006_rfm.sql
+            db -f /project/phase5/007_cohort.sql
+            db -f /project/phase5/check.sql
+            for view in cohort_retention customer_month_activity customer_cohort; do
+              db -c "COPY (SELECT * FROM analytics.$view) TO STDOUT CSV HEADER" > "$SQL_INPUT_DIR/$case/$view.csv"
+            done
+            python -m advanced_sql.phase5.verify "$SQL_INPUT_DIR/$case/raw.csv" "$SQL_INPUT_DIR/$case" "$case"
+          done
+      - name: Stop disposable database
+        if: always()
+        run: docker compose -p retail-sql-p5 -f advanced_sql/compose.yml down -v
