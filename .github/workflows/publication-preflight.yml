@@ -1,0 +1,25 @@
+name: Legacy publication preflight
+on:
+  push:
+    branches: [feature/advanced-sql-analytics]
+    paths: ['advanced_sql/phase8/publication_preflight.py', '.github/workflows/publication-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check PDF text extractor
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+      - name: Inspect bounded history and PDF text
+        run: python advanced_sql/phase8/publication_preflight.py

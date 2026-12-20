@@ -1,0 +1,25 @@
+name: Portfolio presentation checks
+on:
+  push:
+    branches: [main, feature/advanced-sql-analytics]
+    paths: ['README.md', 'docs/**', 'CHANGELOG.md', 'advanced_sql/phase8/**', 'advanced_sql/reports/**', '.github/workflows/portfolio.yml']
+  pull_request:
+    paths: ['README.md', 'docs/**', 'CHANGELOG.md', 'advanced_sql/phase8/**', 'advanced_sql/reports/**', '.github/workflows/portfolio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate curated local links
+        run: python advanced_sql/reports/check_links.py
+      - name: Reproduce committed SVG figures
+        run: |
+          node --version
+          node advanced_sql/reports/render.mjs
+          git diff --exit-code -- advanced_sql/reports/figures

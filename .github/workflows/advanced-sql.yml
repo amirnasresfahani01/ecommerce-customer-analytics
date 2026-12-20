@@ -1,0 +1,39 @@
+name: Advanced SQL fixture
+on:
+  push:
+    branches: [main, feature/advanced-sql-analytics]
+    paths: ['advanced_sql/**', '.github/workflows/advanced-sql.yml']
+  pull_request:
+    paths: ['advanced_sql/**', '.github/workflows/advanced-sql.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Start PostgreSQL
+        run: docker compose -p retail-sql-p1 -f advanced_sql/compose.yml up -d --wait
+      - name: Run schema, import and fixture assertions
+        run: |
+          set -euo pipefail
+          db() { docker compose -p retail-sql-p1 -f advanced_sql/compose.yml exec -T db psql -X -v ON_ERROR_STOP=1 -U retail -d retail "$@"; }
+          db -c 'SELECT version();'
+          db -f /project/sql/001_schema.sql
+          db -f /project/sql/002_load.sql
+          db -f /project/tests/phase1.sql
+          if db -f /project/sql/002_load.sql; then
+            echo 'Unexpected success of repeated import'; exit 1
+          fi
+          db -f /project/tests/phase1.sql
+          db -f /project/sql/003_examples.sql
+      - name: Stop disposable database
+        if: always()
+        run: docker compose -p retail-sql-p1 -f advanced_sql/compose.yml down -v

@@ -1,0 +1,202 @@
+{
+  "scope": "Synthetic fixtures only — separate populations, not a pooled business dataset.",
+  "phase1": {
+    "run": 50474866776,
+    "lines": 5,
+    "revenue_mills": 1602,
+    "countries": 2,
+    "customers": 2
+  },
+  "phase2": {
+    "run": 50549966987,
+    "input": 30,
+    "revenue_mills": 14868,
+    "counts": [
+      [
+        "Accepted",
+        10
+      ],
+      [
+        "Invalid",
+        14
+      ],
+      [
+        "Non-sale",
+        4
+      ],
+      [
+        "Duplicate",
+        1
+      ],
+      [
+        "Missing customer",
+        1
+      ]
+    ]
+  },
+  "phase3": {
+    "run": 50550384573,
+    "months": [
+      "Jan 2024",
+      "Feb 2024",
+      "Mar 2024",
+      "Apr 2024"
+    ],
+    "revenue_mills": [
+      10000,
+      0,
+      5000,
+      4000
+    ],
+    "lines": 10
+  },
+  "phase4": {
+    "run": 50557174114,
+    "population": "mixed",
+    "customers": 10,
+    "revenue_mills": 163000,
+    "segments": [
+      [
+        "Champion",
+        3
+      ],
+      [
+        "Loyal Customer",
+        2
+      ],
+      [
+        "Potential Loyalist",
+        1
+      ],
+      [
+        "At Risk",
+        1
+      ],
+      [
+        "Regular Customer",
+        3
+      ]
+    ]
+  },
+  "phase5": {
+    "run": 50557521719,
+    "population": "cross_year",
+    "cohorts": [
+      {
+        "month": "Dec 2023",
+        "size": 3,
+        "counts": [
+          3,
+          1,
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "month": "Jan 2024",
+        "size": 2,
+        "counts": [
+          2,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "month": "Mar 2024",
+        "size": 1,
+        "counts": [
+          1,
+          0
+        ]
+      },
+      {
+        "month": "Apr 2024",
+        "size": 1,
+        "counts": [
+          1
+        ]
+      }
+    ],
+    "horizon": 12
+  },
+  "phase6": {
+    "run": 50559812903,
+    "population": "mixed",
+    "accepted_sales_mills": 19000,
+    "customers": 4,
+    "purchase_keys": 7,
+    "repeat_customers": 3,
+    "aov_proxy_mills": "2714.285714",
+    "sales_per_customer_mills": 4750,
+    "repeat_customer_pct": 75,
+    "scenarios": [
+      [
+        "Low",
+        0.5,
+        52500
+      ],
+      [
+        "Base",
+        1,
+        105000
+      ],
+      [
+        "High",
+        1.5,
+        157500
+      ]
+    ],
+    "horizon_months": 12,
+    "pareto": [
+      {
+        "customers": 0,
+        "sales": 0
+      },
+      {
+        "customers": 25,
+        "sales": 36.842105
+      },
+      {
+        "customers": 100,
+        "sales": 100
+      }
+    ],
+    "top20_with_ties": {
+      "customer_pct": 25,
+      "sales_pct": 36.842105
+    }
+  },
+  "phase7": {
+    "run": 50560230833,
+    "rows": 240000,
+    "repetitions": 7,
+    "queries": [
+      {
+        "label": "Customer lookup",
+        "before_ms": 8.138,
+        "after_ms": 0.068,
+        "before_blocks": 2000,
+        "after_blocks": 7
+      },
+      {
+        "label": "Seven-day range",
+        "before_ms": 8.085,
+        "after_ms": 0.208,
+        "before_blocks": 2000,
+        "after_blocks": 13
+      },
+      {
+        "label": "Country aggregation",
+        "before_ms": 17.2,
+        "after_ms": 17.309,
+        "before_blocks": 2008,
+        "after_blocks": 2008
+      }
+    ],
+    "index_bytes_before": 5406720,
+    "index_bytes_after": 22749184,
+    "index_setup_ms": 471.909
+  }
+}
