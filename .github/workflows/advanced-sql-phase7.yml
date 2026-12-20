@@ -1,0 +1,37 @@
+name: Advanced SQL performance benchmark
+on:
+  push:
+    branches: [main, feature/advanced-sql-analytics]
+    paths: ['advanced_sql/phase7/**', '.github/workflows/advanced-sql-phase7.yml', 'advanced_sql/compose.yml']
+  pull_request:
+    paths: ['advanced_sql/phase7/**', '.github/workflows/advanced-sql-phase7.yml', 'advanced_sql/compose.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Build deterministic benchmark table
+        run: |
+          docker compose -p retail-sql-p7 -f advanced_sql/compose.yml up -d --wait
+          docker compose -p retail-sql-p7 -f advanced_sql/compose.yml exec -T db psql -X -v ON_ERROR_STOP=1 -U retail -d retail -f /project/phase7/009_benchmark_setup.sql
+      - name: Measure before and after indexes
+        run: python advanced_sql/phase7/benchmark.py "$RUNNER_TEMP/retail-sql-benchmark"
+      - name: Archive raw plans and timings
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sql-performance-evidence
+          path: ${{ runner.temp }}/retail-sql-benchmark/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Stop disposable database
+        if: always()
+        run: docker compose -p retail-sql-p7 -f advanced_sql/compose.yml down -v

@@ -1,0 +1,93 @@
+{
+  "accepted_sales_mills": 8887208894,
+  "all_compared_equal": true,
+  "aov_proxy_mills": "479560.160479",
+  "checks": {
+    "accepted_facts": 392692,
+    "cohort_cells": 169,
+    "country_totals": 37,
+    "customer_rfm": 4338,
+    "customer_scenarios": 13014,
+    "decisions": 541909,
+    "finance_kpi": 1,
+    "historical_customer_values": 4338,
+    "monthly_finance": 13,
+    "pareto_tiers": 4236,
+    "scenario_summaries": 3
+  },
+  "countries": 37,
+  "customers": 4338,
+  "monthly_sales": [
+    {
+      "month": "2010-12-01",
+      "sales_mills": 570422730
+    },
+    {
+      "month": "2011-01-01",
+      "sales_mills": 568101310
+    },
+    {
+      "month": "2011-02-01",
+      "sales_mills": 446084920
+    },
+    {
+      "month": "2011-03-01",
+      "sales_mills": 594081760
+    },
+    {
+      "month": "2011-04-01",
+      "sales_mills": 468374331
+    },
+    {
+      "month": "2011-05-01",
+      "sales_mills": 677355150
+    },
+    {
+      "month": "2011-06-01",
+      "sales_mills": 660046050
+    },
+    {
+      "month": "2011-07-01",
+      "sales_mills": 598962901
+    },
+    {
+      "month": "2011-08-01",
+      "sales_mills": 644051040
+    },
+    {
+      "month": "2011-09-01",
+      "sales_mills": 950690202
+    },
+    {
+      "month": "2011-10-01",
+      "sales_mills": 1035642450
+    },
+    {
+      "month": "2011-11-01",
+      "sales_mills": 1156205610
+    },
+    {
+      "month": "2011-12-01",
+      "sales_mills": 517190440
+    }
+  ],
+  "purchase_keys": 18532,
+  "repeat_customers": 2845,
+  "rows": {
+    "accepted": 392692,
+    "duplicate": 5192,
+    "input_rows": 541909,
+    "invalid": 0,
+    "missing_customer": 135080,
+    "non_sale": 8945
+  },
+  "scope": "uci",
+  "segments": {
+    "At Risk": 210,
+    "Champion": 911,
+    "Loyal Customer": 891,
+    "Potential Loyalist": 809,
+    "Regular Customer": 1517
+  },
+  "snapshot_date": "2011-12-10"
+}

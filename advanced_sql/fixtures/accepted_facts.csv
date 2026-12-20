@@ -1,0 +1,6 @@
+invoice,invoice_date,customer_id,country,revenue_mills
+A1,2024-01-01,10,France,202
+A1,2024-01-01,10,France,200
+A2,2024-01-03,10,France,100
+A2,2024-01-03,10,France,100
+B1,2024-01-04,11,Spain,1000

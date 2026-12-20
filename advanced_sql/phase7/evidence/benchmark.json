@@ -1,0 +1,222 @@
+{
+  "baseline": {
+    "country_aggregate": {
+      "execution_ms": [
+        16.955,
+        17.331,
+        17.247,
+        17.2,
+        18.062,
+        17.177,
+        17.159
+      ],
+      "median_ms": 17.2,
+      "median_shared_accesses": 2008,
+      "median_shared_hits": 2008,
+      "median_shared_reads": 0,
+      "node_types": [
+        "Aggregate",
+        "Gather Merge",
+        "Seq Scan",
+        "Sort"
+      ],
+      "planning_ms": [
+        0.236,
+        0.233,
+        0.24,
+        0.245,
+        0.235,
+        0.232,
+        0.241
+      ],
+      "result_rows": 8,
+      "result_sha256": "5c6ad0ccf2c8ab3602d5cef19f4179c22371afa261e5eaf3efac82acf3bf879f"
+    },
+    "customer_lookup": {
+      "execution_ms": [
+        8.18,
+        8.094,
+        8.052,
+        8.433,
+        8.677,
+        8.138,
+        8.023
+      ],
+      "median_ms": 8.138,
+      "median_shared_accesses": 2000,
+      "median_shared_hits": 2000,
+      "median_shared_reads": 0,
+      "node_types": [
+        "Aggregate",
+        "Gather",
+        "Seq Scan"
+      ],
+      "planning_ms": [
+        0.236,
+        0.244,
+        0.256,
+        0.251,
+        0.238,
+        0.241,
+        0.239
+      ],
+      "result_rows": 1,
+      "result_sha256": "db3748a1a53c11d02468f50e83855483213c6e4a90d528a62186549c31f1b74e"
+    },
+    "seven_day_range": {
+      "execution_ms": [
+        8.085,
+        7.844,
+        8.009,
+        10.793,
+        8.129,
+        8.168,
+        8.025
+      ],
+      "median_ms": 8.085,
+      "median_shared_accesses": 2000,
+      "median_shared_hits": 2000,
+      "median_shared_reads": 0,
+      "node_types": [
+        "Aggregate",
+        "Gather",
+        "Seq Scan"
+      ],
+      "planning_ms": [
+        0.248,
+        0.227,
+        0.23,
+        0.298,
+        0.249,
+        0.231,
+        0.28
+      ],
+      "result_rows": 1,
+      "result_sha256": "c8e287a13724106e0c698fb33f45939e047efba7ad2d0d6362b0426c89f11a7a"
+    }
+  },
+  "independent_result_parity": true,
+  "index_bytes_after": 22749184,
+  "index_bytes_before": 5406720,
+  "index_setup_wall_ms_including_analyze_and_client": 471.909,
+  "indexed": {
+    "country_aggregate": {
+      "execution_ms": [
+        17.232,
+        26.299,
+        17.45,
+        17.167,
+        17.669,
+        17.309,
+        16.842
+      ],
+      "median_ms": 17.309,
+      "median_shared_accesses": 2008,
+      "median_shared_hits": 2008,
+      "median_shared_reads": 0,
+      "node_types": [
+        "Aggregate",
+        "Gather Merge",
+        "Seq Scan",
+        "Sort"
+      ],
+      "planning_ms": [
+        0.304,
+        0.295,
+        0.292,
+        0.287,
+        0.292,
+        0.298,
+        0.291
+      ],
+      "result_rows": 8,
+      "result_sha256": "5c6ad0ccf2c8ab3602d5cef19f4179c22371afa261e5eaf3efac82acf3bf879f"
+    },
+    "customer_lookup": {
+      "execution_ms": [
+        0.068,
+        0.068,
+        0.066,
+        0.07,
+        0.064,
+        0.078,
+        0.083
+      ],
+      "median_ms": 0.068,
+      "median_shared_accesses": 7,
+      "median_shared_hits": 7,
+      "median_shared_reads": 0,
+      "node_types": [
+        "Aggregate",
+        "Index Only Scan"
+      ],
+      "planning_ms": [
+        0.324,
+        0.319,
+        0.35,
+        0.325,
+        0.339,
+        0.326,
+        0.323
+      ],
+      "result_rows": 1,
+      "result_sha256": "db3748a1a53c11d02468f50e83855483213c6e4a90d528a62186549c31f1b74e"
+    },
+    "seven_day_range": {
+      "execution_ms": [
+        0.225,
+        0.205,
+        0.206,
+        0.205,
+        0.208,
+        0.215,
+        0.208
+      ],
+      "median_ms": 0.208,
+      "median_shared_accesses": 13,
+      "median_shared_hits": 13,
+      "median_shared_reads": 0,
+      "node_types": [
+        "Aggregate",
+        "Index Only Scan"
+      ],
+      "planning_ms": [
+        0.299,
+        0.307,
+        0.291,
+        0.32,
+        0.307,
+        0.323,
+        0.321
+      ],
+      "result_rows": 1,
+      "result_sha256": "c8e287a13724106e0c698fb33f45939e047efba7ad2d0d6362b0426c89f11a7a"
+    }
+  },
+  "metadata": {
+    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+    "image_id": "sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea",
+    "image_repo_digests": [
+      "postgres@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea"
+    ],
+    "kernel": "7.0.0-1024-azure",
+    "logical_cpus": 4,
+    "memory_kib": 16366596,
+    "postgres": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "repetitions": 7,
+    "runner_arch": "X64",
+    "runner_os": "Linux",
+    "settings": {
+      "block_size": "8192",
+      "effective_cache_size": "524288",
+      "jit": "on",
+      "max_parallel_workers_per_gather": "2",
+      "random_page_cost": "4",
+      "shared_buffers": "16384",
+      "work_mem": "4096"
+    },
+    "warmups": 2
+  },
+  "rows": 240000,
+  "scope": "synthetic benchmark projection only"
+}

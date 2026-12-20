@@ -1,0 +1,57 @@
+name: Advanced SQL value analytics fixture
+on:
+  push:
+    branches: [main, feature/advanced-sql-analytics]
+    paths: ['advanced_sql/**', '.github/workflows/advanced-sql-phase6.yml']
+  pull_request:
+    paths: ['advanced_sql/**', '.github/workflows/advanced-sql-phase6.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  value:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Prepare disposable fixtures
+        run: |
+          export SQL_INPUT_DIR="$RUNNER_TEMP/retail-sql-p6"
+          echo "SQL_INPUT_DIR=$SQL_INPUT_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$SQL_INPUT_DIR/mixed" "$SQL_INPUT_DIR/single"
+          python advanced_sql/phase3/fixture.py "$SQL_INPUT_DIR/mixed/raw.csv"
+          python advanced_sql/phase4/fixture.py "$SQL_INPUT_DIR/single/raw.csv" single
+          for case in mixed single; do
+            python advanced_sql/phase2/stage.py "$SQL_INPUT_DIR/$case/raw.csv" "$SQL_INPUT_DIR/$case/staged.csv"
+          done
+      - name: Verify finance and scenario views
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose -p retail-sql-p6 -f advanced_sql/compose.yml up -d --wait
+          psql_db() { docker compose -p retail-sql-p6 -f advanced_sql/compose.yml exec -T db psql -X -v ON_ERROR_STOP=1 -U retail "$@"; }
+          python --version
+          psql_db -d retail -c 'SELECT version();'
+          for case in mixed single; do
+            cp "$SQL_INPUT_DIR/$case/staged.csv" "$SQL_INPUT_DIR/staged.csv"
+            psql_db -d retail -c "CREATE DATABASE value_$case"
+            db() { psql_db -d "value_$case" "$@"; }
+            db -f /project/phase2/004_raw_clean.sql
+            db -f /project/phase3/005_analytics.sql
+            db -f /project/phase4/006_rfm.sql
+            db -f /project/phase5/007_cohort.sql
+            db -f /project/phase6/008_value.sql
+            db -f /project/phase6/check.sql
+            for view in purchase_key_profile finance_kpi monthly_finance_kpi historical_customer_value customer_value_scenario value_scenario_summary customer_value_pareto; do
+              db -c "COPY (SELECT * FROM analytics.$view) TO STDOUT CSV HEADER" > "$SQL_INPUT_DIR/$case/$view.csv"
+            done
+            python -m advanced_sql.phase6.verify "$SQL_INPUT_DIR/$case/raw.csv" "$SQL_INPUT_DIR/$case" "$case"
+          done
+      - name: Stop disposable database
+        if: always()
+        run: docker compose -p retail-sql-p6 -f advanced_sql/compose.yml down -v

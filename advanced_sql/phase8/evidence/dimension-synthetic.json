@@ -1,0 +1,20 @@
+{
+  "accepted_sales_mills": 22000,
+  "all_compared_equal": true,
+  "checks": {
+    "country_rank": 2,
+    "customer_invoice": 12,
+    "customer_summary": 7,
+    "invoice_profile": 11,
+    "product_rank": 2
+  },
+  "distinct_invoice_ids": 11,
+  "distinct_stock_codes": 2,
+  "multi_country_invoice_ids": 1,
+  "multi_customer_invoice_ids": 1,
+  "multi_date_invoice_ids": 1,
+  "multi_month_purchase_keys": 1,
+  "scope": "synthetic",
+  "top_products_min_10_buyers": [],
+  "total_units": 15
+}

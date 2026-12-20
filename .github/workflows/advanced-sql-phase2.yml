@@ -1,0 +1,63 @@
+name: Advanced SQL raw quality fixture
+on:
+  push:
+    branches: [main, feature/advanced-sql-analytics]
+    paths: ['advanced_sql/**', '.github/workflows/advanced-sql-phase2.yml']
+  pull_request:
+    paths: ['advanced_sql/**', '.github/workflows/advanced-sql-phase2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Verify date boundary in independent reference
+        run: |
+          python --version
+          python - <<'PY'
+          from datetime import datetime
+          from retail_pipeline import parse_fact
+          value = "2024-01-01T24:00:00"
+          try:
+              datetime.fromisoformat(value)
+          except ValueError:
+              print("Python rejects hour 24 as expected")
+          else:
+              raise AssertionError("Unexpected Python datetime semantics")
+          assert parse_fact(("A1","X","Sample","2",value,"0.101","10","France")) == ("invalid", None)
+          PY
+      - name: Prepare synthetic CSV
+        run: |
+          export SQL_INPUT_DIR="$RUNNER_TEMP/retail-sql-p2"
+          echo "SQL_INPUT_DIR=$SQL_INPUT_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$SQL_INPUT_DIR"
+          python advanced_sql/phase2/fixture.py "$SQL_INPUT_DIR/raw.csv"
+          python advanced_sql/phase2/stage.py "$SQL_INPUT_DIR/raw.csv" "$SQL_INPUT_DIR/staged.csv"
+      - name: Start and validate PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose -p retail-sql-p2 -f advanced_sql/compose.yml up -d --wait
+          db() { docker compose -p retail-sql-p2 -f advanced_sql/compose.yml exec -T db psql -X -v ON_ERROR_STOP=1 -U retail -d retail "$@"; }
+          db -c 'SELECT version();'
+          db -f /project/phase2/004_raw_clean.sql
+          db -f /project/phase2/check.sql
+          if db -f /project/phase2/004_raw_clean.sql; then
+            echo 'Unexpected repeat load success'; exit 1
+          fi
+          db -f /project/phase2/check.sql
+          db -c "COPY (SELECT source_row,reason FROM retail_v2.decision ORDER BY source_row) TO STDOUT CSV HEADER" > "$SQL_INPUT_DIR/decisions.csv"
+          db -c "COPY (SELECT invoice_no AS invoice, invoice_ts::date AS invoice_date, customer_id, country_name AS country, revenue_mills FROM retail_v2.sale_line ORDER BY source_row) TO STDOUT CSV HEADER" > "$SQL_INPUT_DIR/facts.csv"
+          db -c "COPY (SELECT * FROM retail_v2.quality_report) TO STDOUT CSV HEADER" > "$SQL_INPUT_DIR/quality.csv"
+          python -m advanced_sql.phase2.verify "$SQL_INPUT_DIR/raw.csv" "$SQL_INPUT_DIR/decisions.csv" "$SQL_INPUT_DIR/facts.csv" "$SQL_INPUT_DIR/quality.csv"
+      - name: Stop disposable database
+        if: always()
+        run: docker compose -p retail-sql-p2 -f advanced_sql/compose.yml down -v
