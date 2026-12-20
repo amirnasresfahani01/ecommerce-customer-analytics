@@ -167,5 +167,36 @@
       "customer_pct": 25,
       "sales_pct": 36.842105
     }
+  },
+  "phase7": {
+    "run": 50560230833,
+    "rows": 240000,
+    "repetitions": 7,
+    "queries": [
+      {
+        "label": "Customer lookup",
+        "before_ms": 8.138,
+        "after_ms": 0.068,
+        "before_blocks": 2000,
+        "after_blocks": 7
+      },
+      {
+        "label": "Seven-day range",
+        "before_ms": 8.085,
+        "after_ms": 0.208,
+        "before_blocks": 2000,
+        "after_blocks": 13
+      },
+      {
+        "label": "Country aggregation",
+        "before_ms": 17.2,
+        "after_ms": 17.309,
+        "before_blocks": 2008,
+        "after_blocks": 2008
+      }
+    ],
+    "index_bytes_before": 5406720,
+    "index_bytes_after": 22749184,
+    "index_setup_ms": 471.909
   }
 }

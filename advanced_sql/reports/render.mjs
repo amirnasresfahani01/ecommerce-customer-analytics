@@ -66,3 +66,24 @@ function renderValue(d){
  return {"finance-kpi.svg":dashboard,"customer-pareto.svg":pareto};
 }
 for(const [name,svg] of Object.entries(renderValue(data))) writeFileSync(new URL('./figures/'+name,import.meta.url),svg);
+
+function renderBenchmark(d){
+ const p=d.phase7;if(!p)return {};
+ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const t=(x,y,s,size=18,fill="#18334a",weight=400,anchor="start")=>`<text x="${x}" y="${y}" font-family="Arial, Helvetica, sans-serif" font-size="${size}" fill="${fill}" font-weight="${weight}" text-anchor="${anchor}">${esc(s)}</text>`;
+ const rect=(x,y,w,h,fill,rx=8,stroke="none")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}"/>`;
+ const ln=(x1,y1,x2,y2,stroke="#d9e3eb",width=1)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}"/>`;
+ const frame=(title,sub,h,body,foot)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="${h}" viewBox="0 0 1000 ${h}" role="img"><title>${esc(title)}</title><desc>${esc(sub+" "+foot)}</desc>${rect(0,0,1000,h,"#f4f7fa",0)}${rect(24,22,952,h-44,"#ffffff",12,"#dbe5ed")}${t(48,58,"POSTGRESQL PERFORMANCE  /  SYNTHETIC BENCHMARK",13,"#087d80",700)}${t(48,97,title,29,"#18334a",700)}${t(48,125,sub,15,"#52697c")}${body}${ln(48,h-57,952,h-57)}${t(48,h-35,foot,12,"#52697c")}</svg>\n`;
+ let body=rect(48,151,15,12,"#879caf",2)+t(70,162,"Baseline",13,"#52697c")+rect(155,151,15,12,"#087d80",2)+t(177,162,"Indexed",13,"#52697c")+t(865,162,"Before / after",13,"#52697c",700,"middle");
+ const max=Math.max(...p.queries.flatMap(q=>[q.before_ms,q.after_ms]));
+ p.queries.forEach((q,i)=>{const y=188+i*91;body+=t(48,y+15,q.label,16,"#18334a",700)+rect(270,y,470*q.before_ms/max,17,"#879caf",3)+t(748,y+14,q.before_ms.toFixed(3)+" ms",13)+rect(270,y+24,470*q.after_ms/max,17,"#087d80",3)+t(748,y+38,q.after_ms.toFixed(3)+" ms",13)+t(888,y+28,(q.before_ms/q.after_ms).toFixed(q.before_ms/q.after_ms<1?3:1)+"x",18,"#18334a",700,"middle");});
+ body+=t(48,466,"Full aggregation showed no measured benefit; the small slowdown is within run-to-run variation.",14,"#52697c");
+ const timing=frame("Query execution | Before vs after","240,000 rows · 7 measured runs per condition · median server execution time",540,body,`Source: successful CI run ${p.run}. Warm cache; one hosted runner; not a production SLA.`);
+ body=rect(48,151,15,12,"#879caf",2)+t(70,162,"Baseline",13,"#52697c")+rect(155,151,15,12,"#087d80",2)+t(177,162,"Indexed",13,"#52697c");
+ const maxb=Math.max(...p.queries.flatMap(q=>[q.before_blocks,q.after_blocks]));
+ p.queries.forEach((q,i)=>{const y=188+i*73;body+=t(48,y+15,q.label,16,"#18334a",700)+rect(270,y,530*q.before_blocks/maxb,17,"#879caf",3)+t(820,y+14,q.before_blocks.toLocaleString("en-US"),14)+rect(270,y+24,530*q.after_blocks/maxb,17,"#087d80",3)+t(820,y+38,q.after_blocks.toLocaleString("en-US"),14);});
+ body+=rect(48,414,900,60,"#e8f4f5")+t(65,438,"Index storage: "+(p.index_bytes_before/1048576).toFixed(2)+" → "+(p.index_bytes_after/1048576).toFixed(2)+" MiB",17,"#18334a",700)+t(65,460,"Index setup incl. ANALYZE and client: "+p.index_setup_ms.toFixed(3)+" ms",14,"#52697c");
+ const buffers=frame("Buffer access and index trade-off","Median shared hits + reads; measured shared reads were zero in both conditions.",550,body,`Source: successful CI run ${p.run}. Buffer accesses are not physical disk reads.`);
+ return {"performance-timing.svg":timing,"performance-buffers.svg":buffers};
+}
+for(const [name,svg] of Object.entries(renderBenchmark(data))) writeFileSync(new URL('./figures/'+name,import.meta.url),svg);
