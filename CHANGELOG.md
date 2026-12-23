@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — reporting
+
+- Add a portable dashboard and a PDF summary from the reconciled UCI snapshot.
+
 ## Unreleased — Python pipeline
 
 - Reject the maximum calendar date before computing next-day RFM recency.
