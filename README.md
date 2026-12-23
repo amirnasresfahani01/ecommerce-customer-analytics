@@ -2,7 +2,7 @@
 
 [Portfolio](https://amirnasresfahani01.github.io/amirnasresfahani01/) · [Interactive report](https://amirnasresfahani01.github.io/amirnasresfahani01/report-1.html) · [Download PDF](docs/project-report.pdf)
 
-Trace retail transactions from raw invoices to customer segments and monthly sales. PostgreSQL and Python independently check which rows qualify.
+**What can half a million transactions tell us about how customers behave?** This project follows retail data from raw invoices to customer segments, repeat purchases and monthly sales. PostgreSQL and Python independently check which rows qualify.
 
 Python · PostgreSQL · Apache Spark · Hadoop · MongoDB · Docker · Jupyter
 
@@ -34,7 +34,7 @@ Evidence is separated into historical notebook/tool demonstrations, measured ful
 
 Python and Spark agreed on country and customer aggregates over the same accepted facts. Cleaning and scoring were performed by Python; the final official-source PostgreSQL integration now independently verifies the defined SQL/Python comparisons. No full-data performance speedup is claimed. Missing customer IDs are the largest exclusion category and may introduce selection bias.
 
-[**Release review (draft PR #12)**](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/pull/12) · [Release acceptance checklist](advanced_sql/phase8/RELEASE_REVIEW.md)
+[**SQL release v1.0.0**](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/releases/tag/sql-v1.0.0) · [Release review](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/pull/12) · [Release acceptance checklist](advanced_sql/phase8/RELEASE_REVIEW.md)
 
 ## PostgreSQL analytics
 
@@ -99,12 +99,11 @@ The original EDA also investigates product revenue, customer value and segment r
 
 The Python RFM snapshot falls one day after the last accepted sale. The pipeline counts records dated 9999-12-31 as invalid because the following day falls outside Python’s date range.
 
-Clone the repository and switch to the SQL development branch if reproducing this version:
+Clone the repository:
 
 ```bash
 git clone https://github.com/amirnasresfahani01/ecommerce-customer-analytics.git
 cd ecommerce-customer-analytics
-git switch feature/advanced-sql-analytics
 ```
 
 With Python 3.11+ (use a new output directory):
