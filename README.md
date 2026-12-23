@@ -91,6 +91,8 @@ The original EDA also investigates product revenue, customer value and segment r
 
 ## Run locally
 
+The Python RFM snapshot falls one day after the last accepted sale. The pipeline counts records dated 9999-12-31 as invalid because the following day falls outside Python’s date range.
+
 Clone the repository and switch to the SQL development branch if reproducing this version:
 
 ```bash
