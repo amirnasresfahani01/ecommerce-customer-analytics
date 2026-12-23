@@ -1,5 +1,7 @@
 # E-Commerce Customer Analytics
 
+[Download the PDF](docs/project-report.pdf) · [Interactive report](docs/dashboard.html) (download and open locally)
+
 Trace retail transactions from raw invoices to customer segments and monthly sales. PostgreSQL and Python independently check which rows qualify.
 
 Python · PostgreSQL · Apache Spark · Hadoop · MongoDB · Docker · Jupyter
