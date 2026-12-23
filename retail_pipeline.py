@@ -33,7 +33,8 @@ def parse_fact(row):
         price = Decimal(price)
         customer = Decimal(customer)
         stamp = datetime.fromisoformat(stamp)
-        if (stamp.tzinfo is not None or not price.is_finite() or not customer.is_finite()
+        if (stamp.date() == date.max or stamp.tzinfo is not None
+                or not price.is_finite() or not customer.is_finite()
                 or customer <= 0 or customer.adjusted() > 15
                 or customer != customer.to_integral_value()):
             return "invalid", None

@@ -1,12 +1,16 @@
 # E-Commerce Customer Analytics
 
-**Retail data engineering • Customer analytics • Business intelligence**
+Trace retail transactions from raw invoices to customer segments and monthly sales. PostgreSQL and Python independently check which rows qualify.
 
 Python · PostgreSQL · Apache Spark · Hadoop · MongoDB · Docker · Jupyter
 
 [![Python/Spark checks (main)](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/workflows/tests.yml)
 
 [Quick review](docs/employer-review.md) · [Results](#verified-results) · [SQL analytics](#postgresql-analytics) · [Code & notebooks](#code-notebooks-and-reports) · [Run locally](#run-locally) · [Evidence gallery](docs/portfolio-evidence.md)
+
+[![149,217 excluded lines   •   UCI Online Retail. Missing customer 135,080  (90.5%), Non-sale 8,945  (6.0%), Duplicate 5,192  (3.5%)](assets/results-summary.svg)](advanced_sql/phase8/evidence/uci-results.json)
+
+Missing customer IDs account for 90.5% of excluded lines. Customer segments therefore describe identifiable buyers.
 
 ## Overview
 
@@ -90,6 +94,8 @@ The original EDA also investigates product revenue, customer value and segment r
 | Automation | [GitHub Actions](.github/workflows/) |
 
 ## Run locally
+
+The Python RFM snapshot falls one day after the last accepted sale. The pipeline counts records dated 9999-12-31 as invalid because the following day falls outside Python’s date range.
 
 Clone the repository and switch to the SQL development branch if reproducing this version:
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Python pipeline
+
+- Reject the maximum calendar date before computing next-day RFM recency.
+
 ## Unreleased — SQL portfolio RC2 (2026-12-20)
 
 - Preserve original project assets and incorporate the maintainer's AGENTS.md workflow without modifying main.
