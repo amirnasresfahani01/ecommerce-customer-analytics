@@ -1,6 +1,6 @@
 # E-Commerce Customer Analytics
 
-[Download the PDF](docs/project-report.pdf) · [Interactive report](docs/dashboard.html) (download and open locally)
+[Portfolio](https://amirnasresfahani01.github.io/amirnasresfahani01/) · [Interactive report](https://amirnasresfahani01.github.io/amirnasresfahani01/report-1.html) · [Download PDF](docs/project-report.pdf)
 
 Trace retail transactions from raw invoices to customer segments and monthly sales. PostgreSQL and Python independently check which rows qualify.
 
