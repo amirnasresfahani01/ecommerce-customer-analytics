@@ -4,7 +4,7 @@
 
 ![Cohort retention preview](reports/figures/cohort-retention.svg)
 
-Phase 1: relational foundation. Synthetic fixture CI passed on the implementation commit; see [acceptance evidence](ROADMAP.md#phase-1-evidence). Full-data integration now passed within the phase 8 scope; learner assessment remains pending.
+Phase 1: relational foundation. Synthetic fixture CI passed on the implementation commit; see [acceptance evidence](ROADMAP.md#phase-1-evidence). Full-data integration now passed within the phase 8 scope.
 This additive module preserves the Python/Spark/Hadoop/MongoDB project. See [audit and roadmap](ROADMAP.md), [data provenance](../docs/data-provenance.md), and [training](LEARNING.md).
 
 ## Data contract
