@@ -7,6 +7,11 @@ from retail_pipeline import FIELDS, MAX_REVENUE_MILLS, parse_fact, run, score, s
 
 
 class PipelineTests(unittest.TestCase):
+    def test_snapshot_requires_a_representable_next_day(self):
+        for day, expected in (("9999-12-30", "accepted"), ("9999-12-31", "invalid")):
+            row = ("A1", "X", "Item", "1", day, "1", "10", "France")
+            self.assertEqual(parse_fact(row)[0], expected)
+
     def test_income_frequency_and_row_accounting(self):
         def row(invoice, stock, quantity, day, price, customer="10", country="France"):
             return (invoice, stock, "Sample product", quantity, day, price, customer, country)
