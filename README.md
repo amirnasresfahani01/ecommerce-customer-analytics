@@ -63,7 +63,7 @@ The additive SQL module implements raw staging, deterministic validation, dimens
 
 [Full visual SQL report](advanced_sql/reports/README.md) · [SQL setup and ERD](advanced_sql/README.md) · [Acceptance roadmap](advanced_sql/ROADMAP.md)
 
-Conditional customer-value scenarios are implemented; predictive CLV is not validated. Synthetic performance benchmarking and defined full-data correctness verification are measured. No production performance or personal skill certification is claimed. Power BI integration is a candidate use of the views, not a deployed dashboard. Fixture totals are not the real retail dataset.
+Conditional customer-value scenarios are implemented; predictive CLV is not validated. Synthetic performance benchmarking and defined full-data correctness verification are measured. No production performance is claimed. Power BI integration is a candidate use of the views, not a deployed dashboard. Fixture totals are not the real retail dataset.
 
 ## Original analytics and engineering work
 

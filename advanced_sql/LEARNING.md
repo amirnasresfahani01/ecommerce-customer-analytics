@@ -17,4 +17,3 @@ Q: Why not deduplicate the accepted fact projection?
 A: The raw pipeline deduplicates all original columns. Distinct original records can project to identical reduced values, so another DISTINCT would incorrectly remove legitimate sales.
 Q: What does a foreign key guarantee?
 A: A non-null referenced value exists in the referenced unique key; it does not guarantee that all business relationships are correct.
-Assessment status: not yet attempted by learner; no verified skill claim.

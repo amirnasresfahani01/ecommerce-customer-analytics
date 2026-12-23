@@ -41,4 +41,4 @@ Interview Q: Why use a calendar spine before LAG? A: Without a row for February,
 Interview Q: How do you validate JOIN cardinality? A: Verify dimension keys are unique and compare fact row count, distinct fact IDs and exact sums before and after the join.
 Interview Q: When use DENSE_RANK? A: When equal values should share a rank and following distinct values should receive consecutive ranks.
 Interview Q: What is a non-additive measure? A: Distinct customers cannot be summed across groups because the same customer can belong to several groups.
-Learner status: not assessed. Synthetic fixture acceptance passed; [verified CI evidence](../ROADMAP.md#phase-3-evidence--adv-sql-phase-03). Full-data SQL, performance and Power BI execution remain pending.
+Synthetic fixture acceptance passed; [verified CI evidence](../ROADMAP.md#phase-3-evidence--adv-sql-phase-03). Full-data SQL, performance and Power BI execution remain pending.

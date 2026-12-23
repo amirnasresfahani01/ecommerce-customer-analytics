@@ -112,4 +112,4 @@ Independent Python comparison passed for all 45,104 additional view rows: 3,665 
 - [Roadmap and exact verified revisions](../ROADMAP.md)
 - [Aggregate source values](fixture-results.json) — manually transcribed from the cited successful CI logs and existing verified roadmap; not an automated export.
 - Regenerate SVGs locally from the committed aggregate values: `node advanced_sql/reports/render.mjs` (Node.js, no dependencies). This only redraws the recorded values; to independently verify measurements, follow each phase README and run its fixture checks.
-- No new source or customer-level records published. Production performance benchmarks, actual Power BI deployment and independent learner assessment remain pending. Monetary values are positive accepted sales, not net revenue or profit.
+- No new source or customer-level records published. Production performance benchmarks and actual Power BI deployment remain pending. Monetary values are positive accepted sales, not net revenue or profit.

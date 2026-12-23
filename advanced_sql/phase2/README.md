@@ -27,8 +27,8 @@ Why: stage text before casting; validation separates bad input from valid types;
 Independent exercise: write a query returning each rejection reason, its count and percentage of all input rows; then reconcile totals, and find stock codes with multiple distinct descriptions using GROUP BY/HAVING. Do not copy the quality view. Submit SQL and actual output. Explain why customer-less records can bias business revenue.
 Interview: How do you handle dirty CSV data? Answer: stage immutable raw records, retain lineage, validate before type conversion, assign mutually exclusive outcomes, preserve rejects, deduplicate using the documented source grain, reconcile totals and compare with an independent implementation.
 Interview: Why use ROW_NUMBER rather than DISTINCT on the cleaned projection? Answer: ROW_NUMBER keeps a deterministic first raw occurrence and a reason for every duplicate; different raw records may share cleaned values.
-Learner status: not assessed.
+
 Acceptance: CI must pass fixture row-level decisions, exact projected facts, reason counts, exact financial total, product preservation, and repeat-load rejection. Full-data SQL parity and benchmark pending. See phase 1 roadmap.
 
 ## Verified fixture
-[Successful CI and recorded evidence](../ROADMAP.md#phase-2-evidence--adv-sql-phase-02). Verified fixture only; no full-data or learner skill claim.
+[Successful CI and recorded evidence](../ROADMAP.md#phase-2-evidence--adv-sql-phase-02). Verified fixture only; no full-data claim.

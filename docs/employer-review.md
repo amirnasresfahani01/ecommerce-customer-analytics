@@ -16,6 +16,6 @@ This portfolio combines historical big-data demonstrations with a newer, reprodu
 | Attribution and limitations | [Data provenance](data-provenance.md), [Publication review](publication-review.md) |
 
 ## Five-minute technical walkthrough
-Start with line-grain data validation and dimensional joins; explain exact integer-mill money, provisional purchase keys and deduplication. Then demonstrate RFM tie handling, cohort zero versus NULL, and the difference between historical value and a conditional scenario. Finish by comparing EXPLAIN plans and index storage, including the broad-scan query that did not improve. Reproduce the synthetic integration using the commands in the phase 8 README. The development is AI-assisted; independent learner assessment is pending.
+Start with line-grain data validation and dimensional joins; explain exact integer-mill money, provisional purchase keys and deduplication. Then demonstrate RFM tie handling, cohort zero versus NULL, and the difference between historical value and a conditional scenario. Finish by comparing EXPLAIN plans and index storage, including the broad-scan query that did not improve. Reproduce the synthetic integration using the commands in the phase 8 README.
 
 **Current publication status:** the SQL module is merged to main and published as [release v1.0.0](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/releases/tag/sql-v1.0.0). No Power BI deployment or predictive CLV claim.
