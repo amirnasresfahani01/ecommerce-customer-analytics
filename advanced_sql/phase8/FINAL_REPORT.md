@@ -1,6 +1,6 @@
 # Final verification & portfolio release candidate
 
-**Status: technical acceptance passed for the documented scope; independent learner assessment pending.** Development branch only; no merge to main.
+**Status: technical acceptance passed for the documented scope.** Development branch only; no merge to main.
 
 ## Employer-facing evidence
 
@@ -34,7 +34,7 @@
 
 ## Acceptance boundaries
 
-Official-source comparison is of the documented projections and metrics, not all conceivable inputs. RC1 independently checks all product ranks, invoice profiles, customer-invoice groups, country ranks and customer summaries on the full source. Python and Spark agreement in the pre-existing pipeline used accepted facts, not independent cleaning. Existing historic screenshots and customer-level files remain as historical material; review before redistribution, no new row-level outputs. Power BI is not deployed. Data licence does not replace privacy review. Local-only Compose credentials; the final integration uses a fresh UUID-suffixed disposable project. Docker image major tag is not immutable; verified benchmark records actual image identity. No personal skill certification. The project is suitable for technical review as AI-assisted development; the candidate should demonstrate personal implementation and understanding before claiming skills on CV.
+Official-source comparison is of the documented projections and metrics, not all conceivable inputs. RC1 independently checks all product ranks, invoice profiles, customer-invoice groups, country ranks and customer summaries on the full source. Python and Spark agreement in the pre-existing pipeline used accepted facts, not independent cleaning. Existing historic screenshots and customer-level files remain as historical material; review before redistribution, no new row-level outputs. Power BI is not deployed. Data licence does not replace privacy review. Local-only Compose credentials; the final integration uses a fresh UUID-suffixed disposable project. Docker image major tag is not immutable; verified benchmark records actual image identity.
 
 ## Interview / independent assessment
 
