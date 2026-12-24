@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "6495339cbbeb54efab3d",
+  "position": {
+    "x": 1012,
+    "y": 90,
+    "z": 181012,
+    "width": 233,
+    "height": 95,
+    "tabOrder": 181012
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Row Quality"
+                    }
+                  },
+                  "Property": "Accepted Line Share"
+                }
+              },
+              "queryRef": "Row Quality.Accepted Line Share",
+              "nativeQueryRef": "Accepted Line Share"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

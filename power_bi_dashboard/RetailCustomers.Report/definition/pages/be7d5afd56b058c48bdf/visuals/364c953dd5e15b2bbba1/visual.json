@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "364c953dd5e15b2bbba1",
+  "position": {
+    "x": 20,
+    "y": 90,
+    "z": 180020,
+    "width": 233,
+    "height": 95,
+    "tabOrder": 180020
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Monthly Sales"
+                    }
+                  },
+                  "Property": "Accepted Sales"
+                }
+              },
+              "queryRef": "Monthly Sales.Accepted Sales",
+              "nativeQueryRef": "Accepted Sales"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
