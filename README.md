@@ -14,11 +14,12 @@ Python · PostgreSQL · Apache Spark · Hadoop · MongoDB · Docker · Jupyter
 
 Missing customer IDs account for 90.5% of excluded lines. Customer segments therefore describe identifiable buyers.
 
-## Overview
+## In 30 seconds
 
-An end-to-end retail analytics portfolio based on the Online Retail dataset, exploring purchase behavior, revenue concentration, customer segmentation and repeat activity. The original notebook and big-data demonstrations are preserved alongside a reproducible Python/Spark reference pipeline and a new PostgreSQL analytics module.
-
-Evidence is separated into historical notebook/tool demonstrations, measured full-input Python/Spark results, synthetic PostgreSQL fixtures/benchmarks, and final official-source PostgreSQL/Python integration.
+- **Question:** who are the shop's customers, and how many come back?
+- **Data:** 541,909 lines from the public UCI Online Retail dataset. After cleaning, 392,692 lines and 4,338 customers remain.
+- **Findings:** 65.58% of identified customers bought more than once. [RFM segmentation](advanced_sql/reports/figures/uci-rfm-segments.svg) labels 911 as champions and 210 as at risk.
+- **How it was checked:** PostgreSQL and Python apply the same rules separately, and the defined comparisons match.
 
 ## Verified results
 
@@ -42,6 +43,9 @@ Python and Spark agreed on country and customer aggregates over the same accepte
 
 The additive SQL module implements raw staging, deterministic validation, dimensional joins, BI views, tie-aware RFM, cohort retention and financial analytics. Seven development gates passed on synthetic fixtures/benchmark, and the final full-source integration passed.
 
+<details>
+<summary>SQL modules, reference checks and CI runs</summary>
+
 | Module | Implementation | Evidence |
 | --- | --- | --- |
 | Relational foundation | [Schema](advanced_sql/sql/001_schema.sql) / [Loader](advanced_sql/sql/002_load.sql) | [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50474866776) |
@@ -53,6 +57,8 @@ The additive SQL module implements raw staging, deterministic validation, dimens
 | Performance benchmark | [SQL and benchmark harness](advanced_sql/phase7/) | [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50560230833) |
 | Final full-data integration | [Verification harness](advanced_sql/phase8/) / [Final report](advanced_sql/phase8/FINAL_REPORT.md) | [CI](https://github.com/amirnasresfahani01/ecommerce-customer-analytics/actions/runs/50561411730) |
 
+</details>
+
 [Official UCI comparison and hashes](advanced_sql/phase8/evidence/provenance.json) · [Measured full-source SQL results](advanced_sql/phase8/evidence/uci-results.json)
 
 ![Verified stock-code revenue ranking](advanced_sql/reports/figures/uci-top-stock-codes.svg)
@@ -63,7 +69,7 @@ The additive SQL module implements raw staging, deterministic validation, dimens
 
 [Full visual SQL report](advanced_sql/reports/README.md) · [SQL setup and ERD](advanced_sql/README.md) · [Acceptance roadmap](advanced_sql/ROADMAP.md)
 
-Conditional customer-value scenarios are implemented; predictive CLV is not validated. Synthetic performance benchmarking and defined full-data correctness verification are measured. No production performance is claimed. Power BI integration is a candidate use of the views, not a deployed dashboard. Fixture totals are not the real retail dataset.
+Conditional customer-value scenarios are implemented; predictive CLV is not validated. Synthetic performance benchmarking and defined full-data correctness verification are measured. No production performance is claimed. A Power BI model is in development on a separate branch; there is no finished dashboard yet. Fixture totals are not the real retail dataset.
 
 ## Original analytics and engineering work
 
